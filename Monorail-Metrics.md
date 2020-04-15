@@ -1,0 +1,1 @@
+Monorail metrics are baked into how the CLI operates and you do not need to implement this yourself. This is how you can get your data.
