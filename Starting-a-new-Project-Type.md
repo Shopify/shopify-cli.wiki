@@ -67,4 +67,4 @@ module Foo
 end
 ```
 
-So now we have a creator class ready, if you have your development instance loaded in your console, you should be able to run `shopify create foo` and have the output `hello world!`
+So now we have a creator class ready, if you have your development instance loaded in your console, you should be able to run `shopify create foo` and have the output `hello world!`. If you want to see your project listed in the `shopify create` command then you can delete the `hidden_project_type` line from `Foo::Project`.
