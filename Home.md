@@ -7,3 +7,4 @@ This wiki is a way to describe the principles we adhered to when designing it an
 - [Starting A New Command](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-New-Command)
 - [Guidelines for UX and how to make Design Decisions](https://github.com/Shopify/shopify-app-cli/wiki/Guidelines-for-UX-and-how-to-make-Design-Decisions)
 - [Core APIs to help implementing your commands](https://github.com/Shopify/shopify-app-cli/wiki/Core-APIs)
+- [Metrics](https://github.com/Shopify/shopify-app-cli/wiki/Monorail-Metrics)
