@@ -3,10 +3,7 @@ Implementing a new project type
 
 Implementing a new project type is easy.
 
-- First create a new folder `lib/project_types/<type name>`. This type name
-  will setup how your project is loaded. For instance if you name your folder
-  `foo`, it can be loaded by calling `ProjectType.load_type(:foo)`
-- Inside your new project type create a cli.rb file with the following contents.
+First create a new folder `lib/project_types/<type name>`. This type name will setup how your project is loaded. For instance if you name your folder `foo`, it can be loaded by calling `ProjectType.load_type(:foo)`. Inside your new project type create a cli.rb file with the following contents. (`Foo` can be replaced by your own namespace)
 
 ```ruby
 # frozen_string_literal: true
@@ -21,7 +18,7 @@ module Foo
 
     # register_command is used to define other commands on your project type.
     # This means providing the class to call, along with its calling name `shopify build`
-    register_command('Foo::Commands::Build', "build")
+    # register_command('Foo::Commands::Build', "build")
   end
 
   # define/autoload project specific Commands
@@ -31,14 +28,14 @@ module Foo
     # Project.project_filepath is used so that your filepaths will not break if
     # our setup changes. It defines the filepath, relative to your project type.
     autoload :Create, Project.project_filepath('commands/create')
-    autoload :Build, Project.project_filepath('commands/build')
+    # autoload :Build, Project.project_filepath('commands/build')
   end
 
-  # define/autoload project specific Tasks
+  # define/autoload project-specific Tasks
   module Tasks
   end
 
-  # define/autoload project specific Forms
+  # define/autoload project-specific Forms
   module Forms
   end
 
@@ -47,4 +44,27 @@ module Foo
 end
 ```
 
-Now you have defined a new project type. Please refer to Rails::Commands::Create for how to define a creator and commands.
+Now you have defined a new project type. We need to define how your project can be created. As you can see in the above code snippet we have declared `creator 'Foo App', 'Foo::Commands::Create'` This means that when the user is selecting what they want to build, they will be prompted with `Foo App` and the class `Foo::Commands::Create` will be called when that project has been selected. We have also specified in the Commands module that we autoload the `Foo::Commands::Create` class from the `Project.project_filepath('commands/create')`. This means it will autoload from `lib/project_types/foo/commands/create.rb` So lets implement that.
+
+```ruby
+# lib/project_types/foo/commands/create.rb
+module Foo
+  module Commands
+    class Create < ShopifyCli::SubCommand
+      def call(args, name)
+        # where the magic happens.
+        puts "hello world!"
+      end
+
+      def self.help
+        <<~HELP
+        {{command:#{ShopifyCli::TOOL_NAME} create foo}}: Creates a foo project.
+          Usage: {{command:#{ShopifyCli::TOOL_NAME} create foo}}
+        HELP
+      end
+    end
+  end
+end
+```
+
+So now we have a creator class ready, if you have your development instance loaded in your console, you should be able to run `shopify create foo` and have the output `hello world!`
