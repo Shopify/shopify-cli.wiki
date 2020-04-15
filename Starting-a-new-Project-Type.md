@@ -52,8 +52,13 @@ module Foo
   module Commands
     class Create < ShopifyCli::SubCommand
       def call(args, name)
-        # where the magic happens.
-        puts "hello world!"
+        project_name = 'new_proj'
+        @ctx.mkdir_p(project_name) # create the new directory
+        @ctx.root = File.join(@ctx.root, project_name) # change our context to the new directory
+        @ctx.write('index.html', '<body><h1>Hello World</h1></body>') # create a new file
+        # write the .shopify-app-cli file with the foo app type
+        # this will indicate that your project type `foo` should be loaded when in this directory
+        ShopifyCli::Project.write(@ctx, 'foo')
       end
 
       def self.help
@@ -67,4 +72,6 @@ module Foo
 end
 ```
 
-So now we have a creator class ready, if you have your development instance loaded in your console, you should be able to run `shopify create foo` and have the output `hello world!`. If you want to see your project listed in the `shopify create` command then you can delete the `hidden_project_type` line from `Foo::Project`.
+So now we have a creator class ready, if you have your development instance loaded in your console, you should be able to run `shopify create foo`. That will create a new directory with an index.html file inside of it as well as a `.shopify-app-cli` file, indicating the project type.
+
+If you want to see your project listed in the `shopify create` command then you can delete the `hidden_project_type` line from `Foo::Project`.
