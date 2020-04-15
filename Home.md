@@ -5,5 +5,5 @@ This wiki is a way to describe the architecture of the Shopify App CLI and princ
 - [Principles](https://github.com/Shopify/shopify-app-cli/wiki/CLI-Principals)
 - [Starting A New Project Type](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-new-Project-Type)
 - [Starting A New Command](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-New-Command)
-- [Guidelines for UX and how to make Design Decisions]()
+- [Guidelines for UX and how to make Design Decisions](https://github.com/Shopify/shopify-app-cli/wiki/Guidelines-for-UX-and-how-to-make-Design-Decisions)
 - [Core APIs]()
