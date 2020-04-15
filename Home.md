@@ -7,5 +7,6 @@ This wiki is a way to describe the principles we adhered to when designing it an
 - [Starting A New Project Type](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-new-Project-Type)
 - [Starting A New Command](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-New-Command)
 - [Tasks](https://github.com/Shopify/shopify-app-cli/wiki/Tasks)
+- [Forms](https://github.com/Shopify/shopify-app-cli/wiki/Form-Input)
 - [Core APIs to help implementing your commands](https://github.com/Shopify/shopify-app-cli/wiki/Core-APIs)
 - [Metrics](https://github.com/Shopify/shopify-app-cli/wiki/Monorail-Metrics)
