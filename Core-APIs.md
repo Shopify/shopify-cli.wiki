@@ -2,17 +2,13 @@ We provide a base set of core APIs to help enable you to not have to write as mu
 
 # Platform Support
 ## ShopifyCli::Context
-## ShopifyCli::Command
-## ShopifyCli::SubCommand
-## ShopifyCli::Task
-## ShopifyCli::Form
-## ShopifyCli::ProjectType
 ## ShopifyCli::Project
-## ShopifyCli::API
 
 # Resource Access
 ## ShopifyCli::AdminApi
+## ShopifyCli::DB
 ## ShopifyCli::Git
 ## ShopifyCli::Heroku
 ## ShopifyCli::PartnersApi
 ## ShopifyCli::ProcessSupervision
+## ShopifyCli::Tunnel
