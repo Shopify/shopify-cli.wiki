@@ -2,7 +2,7 @@ Forms are a way of helping format and validate input into a command for situatio
 
 Forms will allow you to declare positional inputs as well as flag inputs. The following code snippet will add a `project_name` positional argument,  a `host`, and a `disablewebpack` flag arguments.
 
-This means it can be used as `shopify create foo project_name --host=http://google.com --disablewebpack
+This means it can be used as `shopify create foo project_name --host=http://google.com --disablewebpack`
 ```ruby
 # lib/project_types/foo/forms/create.rb
 module Foo
