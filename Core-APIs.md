@@ -4,7 +4,7 @@ We provide a base set of core APIs to help enable you to not have to write as mu
 ## ShopifyCli::Context
 ## ShopifyCli::Project
 
-# Resource Access
+# Platform APIs
 ## ShopifyCli::AdminApi
 ## ShopifyCli::DB
 ## ShopifyCli::Git
