@@ -68,7 +68,8 @@ ShopifyCli::AdminApi.query(ctx, query_name, api_version: nil, shop: nil, **varia
 - `variables`: are the variables that will be supplied to the query or mutation.
 
 
-## ShopifyCli::DB
+### ShopifyCli::DB
+ShopifyCli::DB is a key-value store that is persistent. This store can be used to save things that are transient but you don't want to store them in the `.env` file or `.shopify-app-cli.yml` file. 
 
 ### ShopifyCli::Git
 
@@ -88,40 +89,7 @@ ShopifyCli::PartnersApi.query(ctx, query_name, **variables)
 - `variables`: are the variables that will be supplied to the query or mutation.
 
 ### ShopifyCli::ProcessSupervision
-Process supervision is for running long running processes concurrently in a way that we can monitor and clean up.
-
-```ruby
-ShopifyCli::ProcessSupervision.for_ident(identifier)
-```
-
-- `identifier`: a symbol or string to refer to this process by. 
-- `return`: a process that can be checked for status and stopped if it is currently running. If it is not running then this method returns nil
-
-```ruby
-ShopifyCli::ProcessSupervision.start(identifier, command)
-```
-
-- `identifier`: a symbol or string to refer to this process by. 
-- `command`: string representation of the command being executed
-- `return`: a process that can be checked for status and stopped if it is currently running. If it is not running then this method returns nil
-
-*example*
-```ruby
-process = ShopifyCli::ProcessSupervision.start(:ngrok, "ngrok http 8080")
-```
-
-```ruby
-ShopifyCli::ProcessSupervision.stop(identifier)
-```
-
-- `identifier`: a symbol or string that refers to a running process. 
-- `return`: true if the process was stopped or not running. false if it could not be stopped.
-
-```ruby
-ShopifyCli::ProcessSupervision.running?(identifier)
-```
-
-- `identifier`: a symbol or string that refers to a running process. 
-- `return`: true if the process is running and false otherwise.
+Process supervision is for running long-running processes concurrently in a way that we can monitor and clean up. It can be used to simply `start`, `stop` and check if it is `running?` as well as keep track of any logfiles for the process.
 
 ### ShopifyCli::Tunnel
+ShopifyCli::Tunnel is a wrapper around ngrok to be able to simply `start`, `stop` and check if it is `running?`
