@@ -8,12 +8,12 @@ class methods are forwarded to a new instance of the database, pointing at the
 default path.
 
 - [Instance Methods](#instance-methods)
-  - [keys()](#keys)
-  - [exists?(key)](#exists)
-  - [set(**args)](#set)
-  - [get(key) { || ... }](#get)
-  - [del(*args)](#del)
-  - [clear()](#clear)
+  - [keys](#keys)
+  - [exists?](#exists)
+  - [set](#set)
+  - [get](#get)
+  - [del](#del)
+  - [clear](#clear)
 - [Extends](#extends)
 
 # Instance Methods
