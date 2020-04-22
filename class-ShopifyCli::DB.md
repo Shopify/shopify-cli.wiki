@@ -14,9 +14,8 @@ default path.
   - [clear](#clear)
 - [Extends](#extends)
 
-# Instance Methods
+## Instance Methods
 
----
 ### keys
 `keys()`
 Get all keys that exist in the database.
@@ -38,8 +37,8 @@ def keys
 end
 ```
 </p></details>
-
 ---
+
 ### exists?
 `exists?(key)`
 Check to see if a key exists in the database, the key will only exist if it
@@ -67,8 +66,8 @@ def exists?(key)
 end
 ```
 </p></details>
-
 ---
+
 ### set
 `set(**args)`
 Persist a value by key in the local storage
@@ -98,8 +97,8 @@ def set(**args)
 end
 ```
 </p></details>
-
 ---
+
 ### get
 `get(key) { || ... }`
 Gets a value from the DB that is associated with the supplied key
@@ -129,8 +128,8 @@ def get(key)
 end
 ```
 </p></details>
-
 ---
+
 ### del
 `del(*args)`
 Deletes a value from the local storage
@@ -153,8 +152,8 @@ def del(*args)
 end
 ```
 </p></details>
-
 ---
+
 ### clear
 `clear()`
 Drops all keys from the database.
@@ -172,7 +171,8 @@ def clear
 end
 ```
 </p></details>
+---
 
-# Extends
+## Extends
 
 - SingleForwardable
