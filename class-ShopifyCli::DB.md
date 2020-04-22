@@ -1,5 +1,3 @@
-class ShopifyCli::DB
-========================
 Persists transient data like access tokens that may be cleared when user
 clears their session
 
