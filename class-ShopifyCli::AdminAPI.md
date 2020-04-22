@@ -19,4 +19,5 @@ def query(ctx, body, api_version: nil, shop: nil, **variables)
 end
 ```
 </p></details>
+
 ---

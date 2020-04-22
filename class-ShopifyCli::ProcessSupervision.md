@@ -41,6 +41,7 @@ rescue Errno::ENOENT
 end
 ```
 </p></details>
+
 ---
 
 ### start
@@ -66,6 +67,7 @@ def start(identifier, args)
 end
 ```
 </p></details>
+
 ---
 
 ### stop
@@ -82,6 +84,7 @@ def stop(identifier)
 end
 ```
 </p></details>
+
 ---
 
 ### running?
@@ -98,6 +101,7 @@ def running?(identifier)
 end
 ```
 </p></details>
+
 ---
 
 ### new
@@ -116,6 +120,7 @@ def initialize(identifier, pid:, time: Time.now.strftime(&#39;%s&#39;))
 end
 ```
 </p></details>
+
 ---
 
 ## Instance Methods
@@ -136,6 +141,7 @@ rescue
 end
 ```
 </p></details>
+
 ---
 
 ### alive?
@@ -150,6 +156,7 @@ def alive?
 end
 ```
 </p></details>
+
 ---
 
 ### unlink
@@ -168,6 +175,7 @@ rescue Errno::ENOENT
 end
 ```
 </p></details>
+
 ---
 
 ### write
@@ -183,4 +191,5 @@ def write
 end
 ```
 </p></details>
+
 ---

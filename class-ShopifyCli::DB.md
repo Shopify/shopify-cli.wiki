@@ -37,6 +37,7 @@ def keys
 end
 ```
 </p></details>
+
 ---
 
 ### exists?
@@ -66,6 +67,7 @@ def exists?(key)
 end
 ```
 </p></details>
+
 ---
 
 ### set
@@ -97,6 +99,7 @@ def set(**args)
 end
 ```
 </p></details>
+
 ---
 
 ### get
@@ -128,6 +131,7 @@ def get(key)
 end
 ```
 </p></details>
+
 ---
 
 ### del
@@ -152,6 +156,7 @@ def del(*args)
 end
 ```
 </p></details>
+
 ---
 
 ### clear
@@ -171,6 +176,7 @@ def clear
 end
 ```
 </p></details>
+
 ---
 
 ## Extends

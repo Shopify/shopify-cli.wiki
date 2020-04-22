@@ -35,6 +35,7 @@ def initialize(log_path)
 end
 ```
 </p></details>
+
 ---
 
 ## Instance Methods
@@ -56,6 +57,7 @@ def parse
 end
 ```
 </p></details>
+
 ---
 
 ### parse_url
@@ -70,6 +72,7 @@ def parse_url
 end
 ```
 </p></details>
+
 ---
 
 ### parse_account
@@ -84,6 +87,7 @@ def parse_account
 end
 ```
 </p></details>
+
 ---
 
 ### error
@@ -98,4 +102,5 @@ def error
 end
 ```
 </p></details>
+
 ---

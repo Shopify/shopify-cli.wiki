@@ -34,6 +34,7 @@ def id
 end
 ```
 </p></details>
+
 ---
 
 ### cli_id
@@ -48,6 +49,7 @@ def cli_id
 end
 ```
 </p></details>
+
 ---
 
 ### auth_endpoint
@@ -62,6 +64,7 @@ def auth_endpoint
 end
 ```
 </p></details>
+
 ---
 
 ### endpoint
@@ -76,6 +79,7 @@ def endpoint
 end
 ```
 </p></details>
+
 ---
 
 ### query
@@ -92,6 +96,7 @@ def query(ctx, body, **variables)
 end
 ```
 </p></details>
+
 ---
 
 ## Instance Methods
@@ -108,4 +113,5 @@ def auth_headers(token)
 end
 ```
 </p></details>
+
 ---

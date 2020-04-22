@@ -27,6 +27,7 @@ def initialize(ctx)
 end
 ```
 </p></details>
+
 ---
 
 ### exec
@@ -44,6 +45,7 @@ def exec(*args, dir: Dir.pwd, default: nil, ctx: Context.new)
 end
 ```
 </p></details>
+
 ---
 
 ### sha
@@ -58,6 +60,7 @@ def sha(dir: Dir.pwd, ctx: Context.new)
 end
 ```
 </p></details>
+
 ---
 
 ### clone
@@ -79,6 +82,7 @@ def clone(repository, dest, ctx: Context.new)
 end
 ```
 </p></details>
+
 ---
 
 ## Instance Methods
@@ -104,6 +108,7 @@ def branches
 end
 ```
 </p></details>
+
 ---
 
 ### init
@@ -127,4 +132,5 @@ def init
 end
 ```
 </p></details>
+
 ---

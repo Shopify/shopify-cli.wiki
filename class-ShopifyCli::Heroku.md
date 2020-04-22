@@ -29,6 +29,7 @@ def initialize(ctx)
 end
 ```
 </p></details>
+
 ---
 
 ## Instance Methods
@@ -48,6 +49,7 @@ def app
 end
 ```
 </p></details>
+
 ---
 
 ### authenticate
@@ -63,6 +65,7 @@ def authenticate
 end
 ```
 </p></details>
+
 ---
 
 ### create_new_app
@@ -85,6 +88,7 @@ def create_new_app
 end
 ```
 </p></details>
+
 ---
 
 ### deploy
@@ -100,6 +104,7 @@ def deploy(branch_to_deploy)
 end
 ```
 </p></details>
+
 ---
 
 ### download
@@ -118,6 +123,7 @@ def download
 end
 ```
 </p></details>
+
 ---
 
 ### install
@@ -137,6 +143,7 @@ def install
 end
 ```
 </p></details>
+
 ---
 
 ### select_existing_app
@@ -154,6 +161,7 @@ def select_existing_app(app_name)
 end
 ```
 </p></details>
+
 ---
 
 ### whoami
@@ -170,4 +178,5 @@ def whoami
 end
 ```
 </p></details>
+
 ---

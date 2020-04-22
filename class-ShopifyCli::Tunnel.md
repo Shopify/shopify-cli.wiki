@@ -33,6 +33,7 @@ def stop(ctx)
 end
 ```
 </p></details>
+
 ---
 
 ### start
@@ -56,6 +57,7 @@ def start(ctx)
 end
 ```
 </p></details>
+
 ---
 
 ### auth
@@ -71,6 +73,7 @@ def auth(ctx, token)
 end
 ```
 </p></details>
+
 ---
 
 ## Extends
