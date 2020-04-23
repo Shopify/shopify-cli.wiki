@@ -72,7 +72,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 113
+# File lib/shopify-cli/partners_api.rb, line 115
 def auth_headers(token)
   { Authorization: &quot;Bearer #{token}&quot; }
 end
