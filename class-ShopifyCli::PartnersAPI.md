@@ -1,97 +1,62 @@
+ShopifyCli::PartnersAPI provides easy access to the partners dashboard CLI
+schema.
 
 - [Constants](#constants)
 - [Class Methods](#class-methods)
-  - [id](#id)
-  - [cli_id](#cli_id)
-  - [auth_endpoint](#auth_endpoint)
-  - [endpoint](#endpoint)
   - [query](#query)
 - [Instance Methods](#instance-methods)
   - [auth_headers](#auth_headers)
 
 ## Constants
-- `ENV_VAR` 
-- `AUTH_PROD_URI` 
-- `AUTH_DEV_URI` 
-- `PROD_URI` 
-- `DEV_URI` 
-- `PROD_ID` 
-- `DEV_ID` 
-- `PROD_CLI_ID` 
-- `DEV_CLI_ID` 
+- `LOCAL_DEBUG` Defines the environment variable that this API looks for to operate on local
+services. If you set this environment variable in your shell then the partners
+api will operation on your local instance
+
+#### Example
+
+    SHOPIFY_APP_CLI_LOCAL_PARTNERS=1 shopify create
+
 
 ## Class Methods
 
-### id
-`id()`
-
-<details><summary>see source</summary><p>
-
-```ruby
-# File lib/shopify-cli/partners_api.rb, line 18
-def id
-  ENV[ENV_VAR].nil? ? PROD_ID : DEV_ID
-end
-```
-</p></details>
-
----
-
-### cli_id
-`cli_id()`
-
-<details><summary>see source</summary><p>
-
-```ruby
-# File lib/shopify-cli/partners_api.rb, line 22
-def cli_id
-  ENV[ENV_VAR].nil? ? PROD_CLI_ID : DEV_CLI_ID
-end
-```
-</p></details>
-
----
-
-### auth_endpoint
-`auth_endpoint()`
-
-<details><summary>see source</summary><p>
-
-```ruby
-# File lib/shopify-cli/partners_api.rb, line 26
-def auth_endpoint
-  ENV[ENV_VAR].nil? ? AUTH_PROD_URI : AUTH_DEV_URI
-end
-```
-</p></details>
-
----
-
-### endpoint
-`endpoint()`
-
-<details><summary>see source</summary><p>
-
-```ruby
-# File lib/shopify-cli/partners_api.rb, line 30
-def endpoint
-  ENV[ENV_VAR].nil? ? PROD_URI : DEV_URI
-end
-```
-</p></details>
-
----
-
 ### query
-`query(ctx, body, **variables)`
+`query(ctx, query_name, **variables)`
+issues a graphql query or mutation to the Shopify Partners Dashboard CLI
+Schema. It loads a graphql query from a file so that you do not need to use
+large unwieldy query strings. It also handles authentication for you as well.
+
+#### Parameters
+*   `ctx`: running context from your command
+*   `query_name`: name of the query you want to use, loaded from the
+    `lib/graphql` directory.
+*   `**variable`: a hash of variables to be supplied to the query ro mutation
+
+
+#### Raises
+
+*   http 404 will raise a ShopifyCli::API::APIRequestNotFoundError
+*   http 400..499 will raise a ShopifyCli::API::APIRequestClientError
+*   http 500..599 will raise a ShopifyCli::API::APIRequestServerError
+*   All other codes will raise ShopifyCli::API::APIRequestUnexpectedError
+
+
+#### Returns
+
+*   `resp` - graphql response data hash. This can be a different shape for
+    every query.
+
+
+#### Example
+
+    ShopifyCli::PartnersAPI.query(@ctx, 'all_organizations')
 
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 34
-def query(ctx, body, **variables)
+# File lib/shopify-cli/partners_api.rb, line 47
+def query(ctx, query_name, **variables)
   authenticated_req(ctx) do
-    api_client(ctx).query(body, variables: variables)
+    api_client(ctx).query(query_name, variables: variables)
   end
 end
 ```
@@ -107,7 +72,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 63
+# File lib/shopify-cli/partners_api.rb, line 113
 def auth_headers(token)
   { Authorization: &quot;Bearer #{token}&quot; }
 end

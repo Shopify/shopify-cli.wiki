@@ -1,3 +1,5 @@
+ProcessSupervision wraps a running process spawned by `exec` and keeps track
+if its `pid` and keeps a log file for it as well
 
 - [Constants](#constants)
 - [Attributes](#attributes)
@@ -9,29 +11,47 @@
 - [Instance Methods](#instance-methods)
   - [stop](#stop)
   - [alive?](#alive)
-  - [unlink](#unlink)
   - [write](#write)
 
 ## Constants
-- `DebriefableError` 
-- `RUN_DIR` 
+- `RUN_DIR` is the directory where the pid and logfile are kept
+
 
 ## Attributes
-- `identifier` 
-- `pid` 
-- `time` 
-- `pid_path` 
-- `log_path` 
+- `identifier` a string or a symbol to identify this process by
+
+- `pid` process ID for the running process
+
+- `time` starttime of the process
+
+- `pid_path` filepath to the pidfile for this process
+
+- `log_path` filepath to the logfile for this process
+
 
 ## Class Methods
 
 ### for_ident
 `for_ident(identifier)`
+Will find and create a new instance of ProcessSupervision for a running
+process if it is currently running. It will return nil if the process is not
+running.
+
+#### Parameters
+
+*   `identifier` - a string or a symbol that a process was started with
+
+
+#### Returns
+
+*   `process` - ProcessSupervision instance if the process is running this
+    will be nil if the process is not running.
+
 
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 11
+# File lib/shopify-cli/process_supervision.rb, line 36
 def for_ident(identifier)
   pid, time = File.read(File.join(RUN_DIR, &quot;#{identifier}.pid&quot;)).split(&#39;:&#39;)
   new(identifier, pid: Integer(pid), time: time)
@@ -45,11 +65,25 @@ end
 
 ### start
 `start(identifier, args)`
+will fork and spawn a new process that is separate from the current process.
+This process will keep running beyond the command running so be careful!
+
+#### Parameters
+
+*   `identifier` - a string or symbol to identify the new process by.
+*   `args` - a command to run, either a string or array of strings
+
+
+#### Returns
+
+*   `process` - ProcessSupervision instance if the process is running, this
+    will be nil if the process did not start.
+
 
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 18
+# File lib/shopify-cli/process_supervision.rb, line 57
 def start(identifier, args)
   return for_ident(identifier) if running?(identifier)
   fork do
@@ -71,11 +105,22 @@ end
 
 ### stop
 `stop(identifier)`
+will attempt to shutdown a running process
+
+#### Parameters
+
+*   `identifier` - a string or symbol to identify the new process by.
+
+
+#### Returns
+
+*   `stopped` - [true, false]
+
 
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 33
+# File lib/shopify-cli/process_supervision.rb, line 83
 def stop(identifier)
   process = for_ident(identifier)
   return false unless process
@@ -88,11 +133,22 @@ end
 
 ### running?
 `running?(identifier)`
+will help identify if your process is still running in the background.
+
+#### Parameters
+
+*   `identifier` - a string or symbol to identify the new process by.
+
+
+#### Returns
+
+*   `running` - [true, false]
+
 
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 39
+# File lib/shopify-cli/process_supervision.rb, line 100
 def running?(identifier)
   process = for_ident(identifier)
   return false unless process
@@ -107,11 +163,17 @@ end
 
 ### stop
 `stop()`
+will attempt to shutdown a running process
+
+#### Returns
+
+*   `stopped` - [true, false]
+
 
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 54
+# File lib/shopify-cli/process_supervision.rb, line 122
 def stop
   unlink
   kill_proc
@@ -126,11 +188,17 @@ end
 
 ### alive?
 `alive?()`
+will help identify if your process is still running in the background.
+
+#### Returns
+
+*   `alive` - [true, false]
+
 
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 62
+# File lib/shopify-cli/process_supervision.rb, line 137
 def alive?
   stat(pid)
 end
@@ -139,32 +207,14 @@ end
 
 ---
 
-### unlink
-`unlink()`
-
-<details><summary>see source</summary><p>
-
-```ruby
-# File lib/shopify-cli/process_supervision.rb, line 66
-def unlink
-  File.unlink(pid_path)
-  File.unlink(log_path)
-  nil
-rescue Errno::ENOENT
-  nil
-end
-```
-</p></details>
-
----
-
 ### write
 `write()`
+persists the pidfile
 
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 74
+# File lib/shopify-cli/process_supervision.rb, line 144
 def write
   FileUtils.mkdir_p(File.dirname(pid_path))
   File.write(pid_path, &quot;#{pid}:#{time}&quot;)
