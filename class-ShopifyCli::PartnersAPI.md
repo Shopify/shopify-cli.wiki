@@ -28,7 +28,7 @@
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 16
+# File lib/shopify-cli/partners_api.rb, line 18
 def id
   ENV[ENV_VAR].nil? ? PROD_ID : DEV_ID
 end
@@ -43,7 +43,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 20
+# File lib/shopify-cli/partners_api.rb, line 22
 def cli_id
   ENV[ENV_VAR].nil? ? PROD_CLI_ID : DEV_CLI_ID
 end
@@ -58,7 +58,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 24
+# File lib/shopify-cli/partners_api.rb, line 26
 def auth_endpoint
   ENV[ENV_VAR].nil? ? AUTH_PROD_URI : AUTH_DEV_URI
 end
@@ -73,7 +73,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 28
+# File lib/shopify-cli/partners_api.rb, line 30
 def endpoint
   ENV[ENV_VAR].nil? ? PROD_URI : DEV_URI
 end
@@ -88,7 +88,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 32
+# File lib/shopify-cli/partners_api.rb, line 34
 def query(ctx, body, **variables)
   authenticated_req(ctx) do
     api_client(ctx).query(body, variables: variables)
@@ -107,7 +107,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 58
+# File lib/shopify-cli/partners_api.rb, line 63
 def auth_headers(token)
   { Authorization: &quot;Bearer #{token}&quot; }
 end

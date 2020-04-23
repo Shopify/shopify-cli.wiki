@@ -6,7 +6,6 @@
   - [start](#start)
   - [stop](#stop)
   - [running?](#running)
-  - [new](#new)
 - [Instance Methods](#instance-methods)
   - [stop](#stop)
   - [alive?](#alive)
@@ -98,25 +97,6 @@ def running?(identifier)
   process = for_ident(identifier)
   return false unless process
   process.alive?
-end
-```
-</p></details>
-
----
-
-### new
-`new(identifier, pid:, time: Time.now.strftime('%s'))`
-
-<details><summary>see source</summary><p>
-
-```ruby
-# File lib/shopify-cli/process_supervision.rb, line 46
-def initialize(identifier, pid:, time: Time.now.strftime(&#39;%s&#39;))
-  @identifier = identifier
-  @pid = pid
-  @time = time
-  @pid_path = File.join(RUN_DIR, &quot;#{identifier}.pid&quot;)
-  @log_path = File.join(RUN_DIR, &quot;#{identifier}.log&quot;)
 end
 ```
 </p></details>

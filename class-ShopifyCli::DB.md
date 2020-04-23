@@ -21,7 +21,7 @@ default path.
 Get all keys that exist in the database.
 
 #### Returns
-*   `keys`: an array of symbols or keys that exist in the database
+*   `keys`: an array of string or symbol keys that exist in the database
 
 
 #### Usage
