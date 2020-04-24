@@ -1,6 +1,10 @@
 ### Speed
 The CLI should execute quickly, getting things done and returning to the prompt as soon as possible. In dealing with other languages and external services we may incur unavoidable latency, but the core execution and boot of the CLI should remain instantaneous.
 
+- Try to avoid loading large amounts of files. Design principals differ in the CLI from web development. Not every class, error or constant needs their own file. You can define multiple classes in a single file if they are all used locally. This will help keep our speed up.
+- Whenever you are doing a process that you know will take a long time, let the user know.
+- **almost never** use require. `autoload` all of your classes. 
+
 ### No dependencies
 Because ruby objects are loaded into memory, the fewer runtime dependencies we `require` the better. We have only two depedencies: [cli-kit][cli-kit] and [cli-ui][cli-ui]. They are vendored in the codebase to avoid using bundler or sourcing gems, which can add latency.
 
@@ -14,5 +18,7 @@ Similar to the previous point, developers are resistant to use developer tools t
 Any operation executed by the tool should be non-destructive. Leave it up to the user to remove things created by the tool if they wish.
 
 ### Separation of Concerns
+Commands should deal with the user interface, options and arguments, serializing them as necessary, and calling Tasks and Service Classes to perform complex logic.
 
-Commands should deal with the user interface, options and arguments, serializing them as necessary, and calling Tasks to perform complex logic.
+### Separation of CLI and Project Functionality
+When interacting with your project, the cli should call functionality in libraries on your project. For instance most of the actions on a rails project, call rails generator commands. This is so that you can update what those generators do but keep the interface consistent. Also, your users can have a specific version of your dependency and the cli can operate across different versions, maintaining compatibility.
