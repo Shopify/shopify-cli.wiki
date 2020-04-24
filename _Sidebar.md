@@ -1,4 +1,4 @@
-- [Principles](https://github.com/Shopify/shopify-app-cli/wiki/CLI-Principals)
+- [Principles](https://github.com/Shopify/shopify-app-cli/wiki/CLI-Principles)
 - [UX Guidelines](https://github.com/Shopify/shopify-app-cli/wiki/Guidelines-for-UX-and-how-to-make-Design-Decisions)
 - [New Project Type](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-new-Project-Type)
   - [Commands and SubCommands](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-New-Command)
