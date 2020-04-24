@@ -30,6 +30,7 @@ module Node
         puts "running on #{options.flags[:host]}"
       end
 
+      # help is shown when the user runs `shopify help` in the list
       def self.help
         <<~HELP
           Run the service
@@ -37,6 +38,7 @@ module Node
         HELP
       end
 
+      # extended_help is shown when the user wants more specific help `shopify help run`
       def self.extended_help
         <<~HELP
           {{bold:Options:}}
