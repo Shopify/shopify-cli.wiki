@@ -79,12 +79,6 @@ def create_new_app
   output, status = @ctx.capture2e(heroku_command, &#39;create&#39;)
   @ctx.abort(&#39;Heroku app could not be created&#39;) unless status.success?
   @ctx.puts(output)
-
-  new_remote = output.split(&quot;\n&quot;).last.split(&quot;|&quot;).last.strip
-  result = @ctx.system(&#39;git&#39;, &#39;remote&#39;, &#39;add&#39;, &#39;heroku&#39;, new_remote)
-
-  msg = &quot;Heroku app created, but couldn’t be set as a git remote&quot;
-  @ctx.abort(msg) unless result.success?
 end
 ```
 </p></details>
@@ -97,7 +91,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/heroku.rb, line 37
+# File lib/shopify-cli/heroku.rb, line 31
 def deploy(branch_to_deploy)
   result = @ctx.system(&#39;git&#39;, &#39;push&#39;, &#39;-u&#39;, &#39;heroku&#39;, &quot;#{branch_to_deploy}:master&quot;)
   @ctx.abort(&quot;Could not deploy to Heroku&quot;) unless result.success?
@@ -113,7 +107,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/heroku.rb, line 42
+# File lib/shopify-cli/heroku.rb, line 36
 def download
   return if installed?
 
@@ -132,7 +126,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/heroku.rb, line 50
+# File lib/shopify-cli/heroku.rb, line 44
 def install
   return if installed?
 
@@ -152,7 +146,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/heroku.rb, line 59
+# File lib/shopify-cli/heroku.rb, line 53
 def select_existing_app(app_name)
   result = @ctx.system(heroku_command, &#39;git:remote&#39;, &#39;-a&#39;, app_name)
 
@@ -170,7 +164,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/heroku.rb, line 66
+# File lib/shopify-cli/heroku.rb, line 60
 def whoami
   output, status = @ctx.capture2e(heroku_command, &#39;whoami&#39;)
   return output.strip if status.success?

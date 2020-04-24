@@ -73,7 +73,7 @@ def clone(repository, dest, ctx: Context.new)
     CLI::UI::Frame.open(&quot;Cloning into #{dest}...&quot;) do
       clone_progress(&#39;clone&#39;, &#39;--single-branch&#39;, repository, dest, ctx: ctx)
     end
-    ctx.done(&quot;Cloned app in #{dest}&quot;)
+    ctx.done(&quot;Cloned into #{dest}&quot;)
   end
 end
 ```

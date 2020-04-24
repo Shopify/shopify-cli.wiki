@@ -74,7 +74,6 @@ def start(ctx)
   else
     ctx.puts(&quot;{{v}} ngrok tunnel running at {{underline:#{log.url}}}&quot;)
   end
-  ctx.app_metadata = { host: log.url }
   log.url
 end
 ```
@@ -96,7 +95,7 @@ extended ngrok features
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/tunnel.rb, line 80
+# File lib/shopify-cli/tunnel.rb, line 79
 def auth(ctx, token)
   install(ctx)
   ctx.system(File.join(ShopifyCli::ROOT, &#39;ngrok&#39;), &#39;authtoken&#39;, token)
