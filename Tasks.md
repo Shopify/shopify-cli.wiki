@@ -18,7 +18,24 @@ module Rails
 end
 ```
 
-And then this can be called like `Rails::Tasks::Build.call(@ctx)`. If you want to use the task as a prerequisite task, then it can be registered in your project
+Setup your project to load it
+
+```ruby
+# frozen_string_literal: true
+module Rails
+  class Project < ShopifyCli::ProjectType
+  end
+  module Tasks
+    # autoload the class so ruby knows where to load it from
+    autoload :Build, Project.project_filepath('tasks/build')
+  end
+end
+```
+
+And then this can be called like `Rails::Tasks::Build.call(@ctx)`. 
+
+#### Prerequisite Task
+If you want to use the task as a prerequisite task, then it can be registered in your project
 
 ```ruby
 # frozen_string_literal: true
@@ -27,11 +44,7 @@ module Rails
     # register the task so that it can be found by name
     register_task('Rails::Tasks::Build', 'build')
   end
-
-  module Tasks
-    # autoload the class so ruby knows where to load it from
-    autoload :Build, Project.project_filepath('tasks/build')
-  end
+end
 ```
 
 and added to a command
