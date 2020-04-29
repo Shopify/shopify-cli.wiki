@@ -1,7 +1,8 @@
 - [Principles](https://github.com/Shopify/shopify-app-cli/wiki/CLI-Principles)
-- [UX Guidelines](https://github.com/Shopify/shopify-app-cli/wiki/Guidelines-for-UX-and-how-to-make-Design-Decisions)
-- [New Project Type](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-new-Project-Type)
-  - [Commands and SubCommands](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-New-Command)
+- [UX guidelines](https://github.com/Shopify/shopify-app-cli/wiki/Guidelines-for-UX-and-how-to-make-Design-Decisions)
+- [Development instance]
+- [New project type](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-new-Project-Type)
+  - [Commands and subcommands](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-New-Command)
   - [Tasks](https://github.com/Shopify/shopify-app-cli/wiki/Tasks)
   - [Forms](https://github.com/Shopify/shopify-app-cli/wiki/Form-Input)
   - [Core APIs](https://github.com/Shopify/shopify-app-cli/wiki/Core-APIs)
