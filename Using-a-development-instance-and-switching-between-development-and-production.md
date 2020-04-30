@@ -19,6 +19,12 @@ $ shopify load-system
 
 The `load-system` command resets the CLI to use the production instance.
 
+### Using a local copy of Partners Dashboard
+
+The local partners dashboard can be used but you will need to run identity and partners, and make sure that it has an account setup on it. Then you can run Shopify commands prefixed with `SHOPIFY_APP_CLI_LOCAL_PARTNERS=1` to switch the API calls to be local.
+
+`SHOPIFY_APP_CLI_LOCAL_PARTNERS=1 shopify create`
+
 ### VM testing
 
 A Vagrantfile is provided with some images for testing cross-platform. For more information see the [Vagrant docs](https://www.vagrantup.com/docs/). Here's how to test the install script on Ubuntu.
