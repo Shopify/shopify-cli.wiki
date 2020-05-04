@@ -27,7 +27,9 @@ The `load-system` command resets the CLI to use the production instance.
 
 The local partners dashboard can be used but you will need to run identity and partners, and make sure that it has an account setup on it. Then you can run Shopify commands prefixed with `SHOPIFY_APP_CLI_LOCAL_PARTNERS=1` to switch the API calls to be local.
 
-`$ SHOPIFY_APP_CLI_LOCAL_PARTNERS=1 shopify create`
+```console
+$ SHOPIFY_APP_CLI_LOCAL_PARTNERS=1 shopify create
+```
 
 ### VM testing
 
