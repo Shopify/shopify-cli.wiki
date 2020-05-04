@@ -6,7 +6,7 @@ The CLI should execute quickly, getting things done and returning to the prompt 
 - **almost never** use require. `autoload` all of your classes. 
 
 ### No dependencies
-Because ruby objects are loaded into memory, the fewer runtime dependencies we `require` the better. We have only two depedencies: [cli-kit][cli-kit] and [cli-ui][cli-ui]. They are vendored in the codebase to avoid using bundler or sourcing gems, which can add latency.
+Because ruby objects are loaded into memory, the fewer runtime dependencies we `require` the better. We have only two dependencies: [cli-kit][cli-kit] and [cli-ui][cli-ui]. They are vendored in the codebase to avoid using bundler or sourcing gems, which can add latency.
 
 ### Don’t require escalated privileges
 If possible don’t `sudo` or require passwords for any task. Most open-source tools avoid using escalated privileges. If they do, it’s usually left to the user to execute as a part of a specific action (`sudo make install`, for example). Adhering to this principle enforces trust, as developers are hesitant to use a tool that could do anything on their machine.
