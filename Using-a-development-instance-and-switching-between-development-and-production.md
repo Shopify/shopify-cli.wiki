@@ -5,8 +5,10 @@ Developing Shopify App CLI often requires having multiple instances of the tool 
 ```console
 # Change to a directory where you want your instance
 $ cd /path/to/instance
+
 # Clone the repo for development purposes
 $ git clone git@github.com:Shopify/shopify-app-cli.git
+
 # Configure the CLI to use your development instance
 $ shopify load-dev /path/to/instance/shopify-app-cli
 ```
@@ -25,7 +27,7 @@ The `load-system` command resets the CLI to use the production instance.
 
 The local partners dashboard can be used but you will need to run identity and partners, and make sure that it has an account setup on it. Then you can run Shopify commands prefixed with `SHOPIFY_APP_CLI_LOCAL_PARTNERS=1` to switch the API calls to be local.
 
-`SHOPIFY_APP_CLI_LOCAL_PARTNERS=1 shopify create`
+`$ SHOPIFY_APP_CLI_LOCAL_PARTNERS=1 shopify create`
 
 ### VM testing
 
