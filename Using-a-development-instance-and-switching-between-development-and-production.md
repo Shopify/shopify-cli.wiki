@@ -3,13 +3,15 @@ Developing Shopify App CLI often requires having multiple instances of the tool 
 ### Load a development instance
 
 ```console
+# Change to a directory where you want your instance
+$ cd /path/to/instance
 # Clone the repo for development purposes
 $ git clone git@github.com:Shopify/shopify-app-cli.git
 # Configure the CLI to use your development instance
-$ shopify load-dev `/path/to/instance`
+$ shopify load-dev /path/to/instance/shopify-app-cli
 ```
 
-The `load-dev` command loads the version of Shopify App CLI specified between the backticks.
+The `load-dev` command loads the version of Shopify App CLI that you cloned into `/path/to/instance/shopify-app-cli`.
 
 ### Reload the production instance
 
