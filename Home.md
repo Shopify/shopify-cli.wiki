@@ -3,7 +3,7 @@
 This wiki is a way to describe the principles we adhered to when designing it and guides to enable you to extend the CLI in a straightforward way. There are both resources on how to get started as well as resources on how to design for the CLI.
 
 - [Principles for writing a CLI application](https://github.com/Shopify/shopify-app-cli/wiki/CLI-Principles)
-- [Guidelines for UX and how to make design decisions](https://github.com/Shopify/shopify-app-cli/wiki/Guidelines-for-UX-and-how-to-make-Design-Decisions)
+- [Guidelines for UX](https://github.com/Shopify/shopify-app-cli/wiki/Guidelines-for-UX)
   - [Commands](https://github.com/Shopify/shopify-app-cli/wiki/UX-guidelines-for-commands)
   - [Input, output and errors](https://github.com/Shopify/shopify-app-cli/wiki/UX-guidelines-for-input,-output-and-errors)
   - [Help and documentation for end users](https://github.com/Shopify/shopify-app-cli/wiki/UX-guidelines-for-help-and-documentation-for-end-users)
