@@ -17,8 +17,8 @@ Similar to the previous point, developers are resistant to use developer tools t
 ### Don’t delete stuff
 Any operation executed by the tool should be non-destructive. Leave it up to the user to remove things created by the tool if they wish.
 
-### Separation of Concerns
+### Separation of concerns
 Commands should deal with the user interface, options and arguments, serializing them as necessary, and calling Tasks and Service Classes to perform complex logic.
 
-### Separation of CLI and Project Functionality
+### Separation of CLI and project functionality
 When interacting with your project, the CLI should call functionality in libraries on your project. For instance most of the actions on a rails project call rails generator commands. This is so that you can update what those generators do but keep the interface consistent. Also, your users can have a specific version of your dependency and the CLI can operate across different versions, maintaining compatibility.
