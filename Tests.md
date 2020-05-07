@@ -1,0 +1,1 @@
+The project contains minitest tests written in both 'traditional' style and 'spec' style. This is because some contributions were made by other teams. For any code not outside `/test/project_types/script`, our preference is to use only 'traditional' style.
