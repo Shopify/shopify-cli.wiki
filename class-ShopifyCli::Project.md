@@ -37,7 +37,7 @@ This is used for access to project resources.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 37
+# File lib/shopify-cli/project.rb, line 32
 def current
   at(Dir.pwd)
 end
@@ -64,7 +64,7 @@ internal project type loading, you should not normally need this.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 54
+# File lib/shopify-cli/project.rb, line 49
 def current_project_type
   proj_dir = directory(Dir.pwd)
   return if proj_dir.nil?
@@ -76,7 +76,7 @@ end
 ---
 
 ### write
-`write(ctx, identifier)`
+`write(ctx, app_type, identifiers = {})`
 writes out the `.shopify-cli.yml` file. You should use this when creating a
 project type so that the rest of your project type commands will load in this
 project, in the future.
@@ -84,7 +84,8 @@ project, in the future.
 #### Parameters
 
 *   `ctx` - the current running context of your command
-*   `identifier` - a string or symbol of your app type name
+*   `app_type` - a string or symbol of your app type name
+*   `identifiers` - an optional hash of other app identifiers
 
 
 #### Example
@@ -94,12 +95,12 @@ project, in the future.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 74
-def write(ctx, identifier)
+# File lib/shopify-cli/project.rb, line 70
+def write(ctx, app_type, identifiers = {})
   require &#39;yaml&#39; # takes 20ms, so deferred as late as possible.
   content = {
-    &#39;app_type&#39; =&gt; identifier,
-  }
+    &#39;app_type&#39; =&gt; app_type,
+  }.merge(identifiers)
   ctx.write(&#39;.shopify-cli.yml&#39;, YAML.dump(content))
 end
 ```
@@ -125,7 +126,7 @@ will read, parse and return the envfile for the project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 121
+# File lib/shopify-cli/project.rb, line 117
 def env
   @env ||= Resources::EnvFile.read(directory)
 end
@@ -156,12 +157,12 @@ will read, parse and return the .shopify-cli.yml for the project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 141
+# File lib/shopify-cli/project.rb, line 137
 def config
   @config ||= begin
     config = load_yaml_file(&#39;.shopify-cli.yml&#39;)
     unless config.is_a?(Hash)
-      raise ShopifyCli::Abort, &#39;{{x}} .shopify-cli.yml was not a proper YAML file. Expecting a hash.&#39;
+      raise ShopifyCli::Abort, Context.message(&#39;core.project.error.cli_yaml.not_hash&#39;)
     end
     config
   end

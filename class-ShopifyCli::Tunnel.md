@@ -32,12 +32,12 @@ operation was successful or not
 def stop(ctx)
   if ShopifyCli::ProcessSupervision.running?(:ngrok)
     if ShopifyCli::ProcessSupervision.stop(:ngrok)
-      ctx.puts(&#39;{{green:x}} ngrok tunnel stopped&#39;)
+      ctx.puts(ctx.message(&#39;core.tunnel.stopped&#39;))
     else
-      ctx.abort(&#39;ngrok tunnel could not be stopped. Try running {{command:killall -9 ngrok}}&#39;)
+      ctx.abort(ctx.message(&#39;core.tunnel.error.stop&#39;))
     end
   else
-    ctx.puts(&quot;{{green:x}} ngrok tunnel not running&quot;)
+    ctx.puts(ctx.message(&#39;core.tunnel.not_running&#39;))
   end
 end
 ```
@@ -70,9 +70,9 @@ def start(ctx)
   process = ShopifyCli::ProcessSupervision.start(:ngrok, ngrok_command)
   log = fetch_url(ctx, process.log_path)
   if log.account
-    ctx.puts(&quot;{{v}} ngrok tunnel running at {{underline:#{log.url}}}, with account #{log.account}&quot;)
+    ctx.puts(ctx.message(&#39;core.tunnel.start_with_account&#39;, log.url, log.account))
   else
-    ctx.puts(&quot;{{v}} ngrok tunnel running at {{underline:#{log.url}}}&quot;)
+    ctx.puts(ctx.message(&#39;core.tunnel.start&#39;, log.url))
   end
   log.url
 end

@@ -61,7 +61,7 @@ end
 # File lib/shopify-cli/heroku.rb, line 20
 def authenticate
   result = @ctx.system(heroku_command, &#39;login&#39;)
-  @ctx.abort(&quot;Could not authenticate with Heroku&quot;) unless result.success?
+  @ctx.abort(@ctx.message(&#39;core.heroku.error.authentication&#39;)) unless result.success?
 end
 ```
 </p></details>
@@ -77,7 +77,7 @@ end
 # File lib/shopify-cli/heroku.rb, line 25
 def create_new_app
   output, status = @ctx.capture2e(heroku_command, &#39;create&#39;)
-  @ctx.abort(&#39;Heroku app could not be created&#39;) unless status.success?
+  @ctx.abort(@ctx.message(&#39;core.heroku.error.creation&#39;)) unless status.success?
   @ctx.puts(output)
 end
 ```
@@ -94,7 +94,7 @@ end
 # File lib/shopify-cli/heroku.rb, line 31
 def deploy(branch_to_deploy)
   result = @ctx.system(&#39;git&#39;, &#39;push&#39;, &#39;-u&#39;, &#39;heroku&#39;, &quot;#{branch_to_deploy}:master&quot;)
-  @ctx.abort(&quot;Could not deploy to Heroku&quot;) unless result.success?
+  @ctx.abort(@ctx.message(&#39;core.heroku.error.deploy&#39;)) unless result.success?
 end
 ```
 </p></details>
@@ -112,8 +112,8 @@ def download
   return if installed?
 
   result = @ctx.system(&#39;curl&#39;, &#39;-o&#39;, download_path, DOWNLOAD_URLS[@ctx.os], chdir: ShopifyCli::ROOT)
-  @ctx.abort(&quot;Heroku CLI could not be downloaded&quot;) unless result.success?
-  @ctx.abort(&quot;Heroku CLI could not be downloaded&quot;) unless File.exist?(download_path)
+  @ctx.abort(@ctx.message(&#39;core.heroku.error.download&#39;)) unless result.success?
+  @ctx.abort(@ctx.message(&#39;core.heroku.error.download&#39;)) unless File.exist?(download_path)
 end
 ```
 </p></details>
@@ -131,7 +131,7 @@ def install
   return if installed?
 
   result = @ctx.system(&#39;tar&#39;, &#39;-xf&#39;, download_path, chdir: ShopifyCli::ROOT)
-  @ctx.abort(&quot;Could not install Heroku CLI&quot;) unless result.success?
+  @ctx.abort(@ctx.message(&#39;core.heroku.error.install&#39;)) unless result.success?
 
   @ctx.rm(download_path)
 end
@@ -150,7 +150,7 @@ end
 def select_existing_app(app_name)
   result = @ctx.system(heroku_command, &#39;git:remote&#39;, &#39;-a&#39;, app_name)
 
-  msg = &quot;Heroku app `#{app_name}` could not be selected&quot;
+  msg = @ctx.message(&#39;core.heroku.error.could_not_select_app&#39;, app_name)
   @ctx.abort(msg) unless result.success?
 end
 ```

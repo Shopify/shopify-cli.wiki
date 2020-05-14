@@ -68,12 +68,12 @@ will also output progress of the cloning process.
 # File lib/shopify-cli/git.rb, line 45
 def clone(repository, dest, ctx: Context.new)
   if Dir.exist?(dest)
-    ctx.abort(&quot;Project directory already exists. Please create a project with a new name.&quot;)
+    ctx.abort(ctx.message(&#39;core.git.error.directory_exists&#39;))
   else
-    CLI::UI::Frame.open(&quot;Cloning into #{dest}...&quot;) do
+    CLI::UI::Frame.open(ctx.message(&#39;core.git.cloning&#39;, dest)) do
       clone_progress(&#39;clone&#39;, &#39;--single-branch&#39;, repository, dest, ctx: ctx)
     end
-    ctx.done(&quot;Cloned into #{dest}&quot;)
+    ctx.done(ctx.message(&#39;core.git.cloned&#39;, dest))
   end
 end
 ```
@@ -106,7 +106,7 @@ will fetch the repos list of branches.
 # File lib/shopify-cli/git.rb, line 71
 def branches(ctx)
   output, status = ctx.capture2e(&#39;git&#39;, &#39;branch&#39;, &#39;--list&#39;, &#39;--format=%(refname:short)&#39;)
-  ctx.abort(&quot;Could not find any git branches&quot;) unless status.success?
+  ctx.abort(ctx.message(&#39;core.git.error.no_branches_found&#39;)) unless status.success?
 
   branches = if output == &#39;&#39;
     [&#39;master&#39;]
@@ -144,12 +144,11 @@ def init(ctx)
   output, status = ctx.capture2e(&#39;git&#39;, &#39;status&#39;)
 
   unless status.success?
-    msg = &quot;Git repo is not initiated. Please run `git init` and make at least one commit.&quot;
-    ctx.abort(msg)
+    ctx.abort(ctx.message(&#39;core.git.error.repo_not_initiated&#39;))
   end
 
   if output.include?(&#39;No commits yet&#39;)
-    ctx.abort(&quot;No git commits have been made. Please make at least one commit.&quot;)
+    ctx.abort(ctx.message(&#39;core.git.error.no_commits_made&#39;))
   end
 end
 ```

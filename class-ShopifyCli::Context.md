@@ -4,6 +4,9 @@ context especially in tests so that you have a single access point to these
 resoures.
 
 - [Attributes](#attributes)
+- [Class Methods](#class-methods)
+  - [load_messages](#load_messages)
+  - [message](#message)
 - [Instance Methods](#instance-methods)
   - [os](#os)
   - [mac?](#mac)
@@ -25,6 +28,7 @@ resoures.
   - [done](#done)
   - [abort](#abort)
   - [debug](#debug)
+  - [message](#message)
   - [uname](#uname)
   - [system](#system)
   - [capture2](#capture2)
@@ -33,12 +37,65 @@ resoures.
   - [on_siginfo](#on_siginfo)
 
 ## Attributes
+- `messages` 
 - `root` is the directory root that the current command is running in. If you want to
 simulate a `cd` for the file operations, you can change this variable.
 
 - `env` is an accessor for environment variables. These variables are also added to
 any command run by the context.
 
+
+## Class Methods
+
+### load_messages
+`load_messages(messages)`
+adds a new set of messages to be used by the CLI. The messages are expected to
+be a hash of symbols, and multiple levels are allowed. When fetching messages
+a dot notation is used to separate different levels. See Context::message for
+more information.
+
+#### Parameters
+*   `messages` - Hash containing the new keys to register
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 23
+def load_messages(messages)
+  @messages ||= {}
+  @messages = @messages.merge(messages) do |key|
+    Context.new.abort(&quot;Message key &#39;#{key}&#39; already exists and cannot be registered&quot;) if @messages.key?(key)
+  end
+end
+```
+</p></details>
+
+---
+
+### message
+`message(key, *params)`
+returns the user-facing messages for the given key. Returns the key if no
+message is available.
+
+#### Parameters
+*   `key` - a symbol representing the message
+*   `params` - the parameters to format the string with
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 35
+def message(key, *params)
+  key_parts = key.split(&#39;.&#39;).map(&amp;:to_sym)
+  str = Context.messages.dig(*key_parts)
+  str ? str % params : key
+end
+```
+</p></details>
+
+---
 
 ## Instance Methods
 
@@ -49,7 +106,7 @@ will return which operating system that the cli is running on [:mac, :linux]
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 26
+# File lib/shopify-cli/context.rb, line 55
 def os
   host = uname
   return :mac if /darwin/.match(host)
@@ -67,7 +124,7 @@ will return true if the cli is running on an apple computer.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 33
+# File lib/shopify-cli/context.rb, line 62
 def mac?
   os == :mac
 end
@@ -83,7 +140,7 @@ will return true if the cli is running on a linux distro
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 38
+# File lib/shopify-cli/context.rb, line 67
 def linux?
   os == :linux
 end
@@ -101,7 +158,7 @@ environment.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 45
+# File lib/shopify-cli/context.rb, line 74
 def system?
   ShopifyCli::INSTALL_DIR == ShopifyCli::ROOT
 end
@@ -117,7 +174,7 @@ will return true if the cli is running on your development instance.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 51
+# File lib/shopify-cli/context.rb, line 80
 def development?
   !system? &amp;&amp; !testing?
 end
@@ -133,7 +190,7 @@ will return true while tests are running, either locally or on CI
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 56
+# File lib/shopify-cli/context.rb, line 85
 def testing?
   ci? || ENV[&#39;TEST&#39;]
 end
@@ -149,7 +206,7 @@ will return true if the cli is being tested on CI
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 62
+# File lib/shopify-cli/context.rb, line 91
 def ci?
   ENV[&#39;CI&#39;]
 end
@@ -173,7 +230,7 @@ get a environment variable value by name.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 74
+# File lib/shopify-cli/context.rb, line 103
 def getenv(name)
   v = @env[name]
   v == &#39;&#39; ? nil : v
@@ -195,7 +252,7 @@ set a environment variable value by name.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 85
+# File lib/shopify-cli/context.rb, line 114
 def setenv(key, value)
   @env[key] = value
 end
@@ -207,10 +264,11 @@ end
 ### write
 `write(fname, content)`
 will write/overwrite a file with the provided contents, relative to the
-context root
+context root unless the file path is absolute.
 
 #### Parameters
-*   `fname` - filename of the file that you are writing, relative to root.
+*   `fname` - filename of the file that you are writing, relative to root
+    unless it is absolute.
 *   `content` - the body contents of the file that you are writing
 
 
@@ -221,9 +279,9 @@ context root
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 99
+# File lib/shopify-cli/context.rb, line 129
 def write(fname, content)
-  File.write(File.join(root, fname), content)
+  File.write(ctx_path(fname), content)
 end
 ```
 </p></details>
@@ -232,7 +290,8 @@ end
 
 ### rename
 `rename(from, to)`
-will rename a file from one place to another, all relative to the command root
+will rename a file from one place to another, relative to the command root
+unless the path is absolute.
 
 #### Parameters
 *   `from` - the path of the original file
@@ -242,9 +301,9 @@ will rename a file from one place to another, all relative to the command root
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 109
+# File lib/shopify-cli/context.rb, line 140
 def rename(from, to)
-  File.rename(File.join(root, from), File.join(root, to))
+  File.rename(ctx_path(from), ctx_path(to))
 end
 ```
 </p></details>
@@ -254,7 +313,7 @@ end
 ### rm
 `rm(fname)`
 will remove a plain file from the FS, the filepath is relative to the command
-root.
+root unless absolute.
 
 #### Parameters
 *   `fname` - the file path relative to the context root to remove from the FS
@@ -263,9 +322,9 @@ root.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 119
+# File lib/shopify-cli/context.rb, line 150
 def rm(fname)
-  FileUtils.rm(File.join(root, fname))
+  FileUtils.rm(ctx_path(fname))
 end
 ```
 </p></details>
@@ -275,7 +334,7 @@ end
 ### rm_r
 `rm_r(fname)`
 will remove a directory from the FS, the filepath is relative to the command
-root.
+root unless absolute
 
 #### Parameters
 *   `fname` - the file path to a directory, relative to the context root to
@@ -285,9 +344,9 @@ root.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 129
+# File lib/shopify-cli/context.rb, line 160
 def rm_r(fname)
-  FileUtils.rm_r(File.join(root, fname))
+  FileUtils.rm_r(ctx_path(fname))
 end
 ```
 </p></details>
@@ -298,7 +357,8 @@ end
 `mkdir_p(path)`
 will create a directory, recursively if it does not exist. So if you create a
 directory `foo/bar/dun`, this will also create the directories `foo` and
-`foo/bar` if they do not exist.
+`foo/bar` if they do not exist. The path will be made relative to the command
+root unless absolute
 
 #### Parameters
 *   `path` - file path of the directory that you want to create
@@ -307,7 +367,7 @@ directory `foo/bar/dun`, this will also create the directories `foo` and
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 140
+# File lib/shopify-cli/context.rb, line 172
 def mkdir_p(path)
   FileUtils.mkdir_p(path)
 end
@@ -318,9 +378,8 @@ end
 
 ### open_url!
 `open_url!(uri)`
-will open a url in a browser if that functionality is available, otherwise it
-will simply output to the console a link for the user to either copy/paste or
-click on.
+will output to the console a link for the user to either copy/paste or click
+on.
 
 #### Parameters
 *   `uri` - a http URI to open in a browser
@@ -329,12 +388,9 @@ click on.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 151
+# File lib/shopify-cli/context.rb, line 182
 def open_url!(uri)
-  return system(&quot;open &#39;#{uri}&#39;&quot;) if mac?
-  help = &lt;&lt;~OPEN
-    Please open {{green:#{uri}}} in your browser
-  OPEN
+  help = message(&#39;core.context.open_url&#39;, uri)
   puts(help)
 end
 ```
@@ -354,7 +410,7 @@ started.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 165
+# File lib/shopify-cli/context.rb, line 193
 def print_task(text)
   puts &quot;{{yellow:*}} #{text}&quot;
 end
@@ -374,7 +430,7 @@ a wrapper around Kernel.puts to allow for easy formatting
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 174
+# File lib/shopify-cli/context.rb, line 202
 def puts(*args)
   Kernel.puts(CLI::UI.fmt(*args))
 end
@@ -394,7 +450,7 @@ outputs a message, prefixed by a checkmark indicating that something completed
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 183
+# File lib/shopify-cli/context.rb, line 211
 def done(text)
   puts(&quot;{{v}} #{text}&quot;)
 end
@@ -415,7 +471,7 @@ red x
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 193
+# File lib/shopify-cli/context.rb, line 221
 def abort(text)
   raise ShopifyCli::Abort, &quot;{{x}} #{text}&quot;
 end
@@ -436,9 +492,30 @@ console if you have `DEBUG=1` set in your shell environment.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 203
+# File lib/shopify-cli/context.rb, line 231
 def debug(text)
   puts(&quot;{{red:DEBUG}} #{text}&quot;) if getenv(&#39;DEBUG&#39;)
+end
+```
+</p></details>
+
+---
+
+### message
+`message(key, *params)`
+proxy call to Context.message.
+
+#### Parameters
+*   `key` - a symbol representing the message
+*   `params` - the parameters to format the string with
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 240
+def message(key, *params)
+  Context.message(key, *params)
 end
 ```
 </p></details>
@@ -453,7 +530,7 @@ computer architecture and operating system
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 209
+# File lib/shopify-cli/context.rb, line 246
 def uname
   @uname ||= RbConfig::CONFIG[&quot;host&quot;]
 end
@@ -484,7 +561,7 @@ without capturing it
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 227
+# File lib/shopify-cli/context.rb, line 264
 def system(*args, **kwargs)
   CLI::Kit::System.system(*args, env: @env, **kwargs)
 end
@@ -517,7 +594,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 247
+# File lib/shopify-cli/context.rb, line 284
 def capture2(*args, **kwargs)
   CLI::Kit::System.capture2(*args, env: @env, **kwargs)
 end
@@ -550,7 +627,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 267
+# File lib/shopify-cli/context.rb, line 304
 def capture2e(*args, **kwargs)
   CLI::Kit::System.capture2e(*args, env: @env, **kwargs)
 end
@@ -584,7 +661,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 288
+# File lib/shopify-cli/context.rb, line 325
 def capture3(*args, **kwargs)
   CLI::Kit::System.capture3(*args, env: @env, **kwargs)
 end
@@ -606,8 +683,11 @@ captures the info signal (ctrl-T) and provide a handler to it.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 300
+# File lib/shopify-cli/context.rb, line 337
 def on_siginfo
+  # Reset any previous SIGINFO handling we had so the only action we take is the given block
+  trap(&#39;INFO&#39;, &#39;DEFAULT&#39;)
+
   fork do
     begin
       r, w = IO.pipe
