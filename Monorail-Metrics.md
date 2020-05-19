@@ -1,6 +1,6 @@
-Monorail metrics are baked into how the CLI operates and you do not need to implement this yourself. The following metrics (will soon be) tracked for every run of the CLI as long as the user has consented. Because of this, the metric provided are not a whole picture so do not treat them as such. They are a snapshot.
+Monorail metrics are baked into how the CLI operates and you do not need to implement this yourself. The following metrics are tracked for every run of the CLI as long as the user has consented. Because of this, the metric provided is not a whole picture so do not treat them as such. They are a snapshot.
 
-Work is underway to update the metrics to reflect which project type is being run but the future is what is presented here. These will be queryable in Mode on the `monorail_app_cli_command_2` schema
+These values are queryable in Mode on the `monorail_app_cli_command_2` schema.
 
 |Name  |  Type  | Allow null? | Description |
 |------|--------|-------------|-------------|
@@ -17,3 +17,24 @@ Work is underway to update the metrics to reflect which project type is being ru
 |cli_sha|string|False| command line version
 |uname|string|False| host and architechture
 |metadata|string|True| any extra data that each project type might want to send along
+
+### Project type And Partner ID
+
+`project_type` and `partner_id` are sourced from the `shopify-cli.yml` file written by your project:
+
+```ruby
+ShopifyCli::Project.write(@context, app_type: 'fake', partner_id: 42)
+```
+
+If they are not present then they will not be logged. You can add the partner ID later on the process by overwriting the `shopify-cli.yml` file.
+
+### Metadata
+
+The `metadata` field is a string field of extra data that your project type can add during runtime. This can be done by calling 
+
+```ruby
+ShopifyCli::Core::Monorail.metadata[:extention_type] = "foo"
+ShopifyCli::Core::Monorail.metadata[:extention_variant] = "bar"
+```
+
+And this will be serialized as JSON into the metadata field.
