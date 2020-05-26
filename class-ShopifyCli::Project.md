@@ -7,6 +7,7 @@ project config `.shopify-cli.yml`.
   - [has_current?](#has_current)
   - [current_project_type](#current_project_type)
   - [write](#write)
+  - [project_name](#project_name)
 - [Instance Methods](#instance-methods)
   - [env](#env)
   - [config](#config)
@@ -132,6 +133,21 @@ end
 
 ---
 
+### project_name
+`project_name()`
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/project.rb, line 90
+def project_name
+  File.basename(current.directory)
+end
+```
+</p></details>
+
+---
+
 ## Instance Methods
 
 ### env
@@ -150,7 +166,7 @@ will read, parse and return the envfile for the project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 129
+# File lib/shopify-cli/project.rb, line 133
 def env
   @env ||= Resources::EnvFile.read(directory)
 end
@@ -181,7 +197,7 @@ will read, parse and return the .shopify-cli.yml for the project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 149
+# File lib/shopify-cli/project.rb, line 153
 def config
   @config ||= begin
     config = load_yaml_file(&#39;.shopify-cli.yml&#39;)
