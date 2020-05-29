@@ -1,3 +1,11 @@
+## What should (and should not) be a command
+
+A Shopify CLI command should encapsulate a single task. Under the hood, a single command may delegate to other tools, and run multiple commands, the way any script might. Or it may simply delegate to a single tool, but with specific options that would otherwise be difficult or irritating to set.
+
+- In general, avoid creating commands that are merely simple wrappers around other tools. For example, it is not necessary to create a CLI command that runs `rake db:migrate` or `yarn test` unless there are unusual options that the project requires.
+
+- Don't create three new commands if one will do the job. If a user will always need to perform steps in the same sequence, then design a single command that performs all of those steps.
+
 ## Command structure
 
 Shopify CLI commands have three components: the command name, a subcommand (if needed), and then options formatted as standard `--flags`. The command name is usually an action **verb**, which acts on the subcommand object **noun**. Options are never required to run a command, but allow the user to override defaults or provide information that the CLI would otherwise prompt for. Use the active voice, as per [Shopify product content guidelines](https://polaris.shopify.com/content/grammar-and-mechanics).
