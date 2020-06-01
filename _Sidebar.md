@@ -11,3 +11,4 @@
   - [Forms](https://github.com/Shopify/shopify-app-cli/wiki/Form-Input)
   - [Core APIs](https://github.com/Shopify/shopify-app-cli/wiki/Core-APIs)
 - [Metrics](https://github.com/Shopify/shopify-app-cli/wiki/Monorail-Metrics)
+- [Tests](https://github.com/Shopify/shopify-app-cli/wiki/Tests)
