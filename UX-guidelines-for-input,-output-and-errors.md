@@ -17,7 +17,25 @@ The CLI uses certain colors and styles consistently to mark different informati
 - Highlight user-generated or user-defined output in green
 - Print keyboard shortcuts in yellow
 
-### How to format text in code
-The text formatter has a simple syntax to adjust any output string, using a color, style or contextual formatting. For example:
+### Key symbols
+The symbols ✔️, ✘ and ★ are used to denote success, error, and tip respectively. There are shortcuts to output these symbols: `{{v}}`, `{{x}}` and `{{*}}`.
 
-`Run {{command:shopify create node}} to create a new Node.js project.` will output "shopify create node" in the command style (cyan).
+### Formatting command arguments
+Use angle brackets to show required text that the user must fill in. Use square brackets to show optional text. Use spaces around text that should be used verbatim, or no spaces if the text is placeholder.
+
+- `shopify tunnel auth <token>` indicates that the user must provide a token value.
+- `shopify tunnel [ auth | start | stop ]` indicates that the user may provide one of the subcommands, but is not required to.
+
+### How to format text in code
+The text formatter has a simple syntax to adjust any output string, using a color, style or contextual formatting. For example, to format a heading bold with an example of a command option in cyan, that takes an optional `count` integer:
+
+```
+{{bold:Options:}}
+  {{command:--count [integer]}}: The number of dummy items to populate. Defaults to 5.
+```
+
+Using a checkmark to show successful creation, with a URL:
+
+```
+{{v}} {{green:%s}} was created in your Partner Dashboard {{underline:%s}}
+```
