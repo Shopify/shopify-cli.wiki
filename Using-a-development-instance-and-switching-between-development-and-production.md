@@ -1,6 +1,5 @@
-Developing Shopify App CLI often requires having multiple instances of the tool installed for testing purposes. There are two commands that give developers greater control over their Shopify App CLI environment:
-
-### Load a development instance
+Developing Shopify App CLI often requires having multiple instances of the tool installed for testing purposes.
+Developers can clone the repository to set up a testing environment:
 
 ```console
 # Change to a directory where you want your instance
@@ -8,20 +7,22 @@ $ cd /path/to/instance
 
 # Clone the repo for development purposes
 $ git clone git@github.com:Shopify/shopify-app-cli.git
-
-# Configure the CLI to use your development instance
-$ shopify load-dev /path/to/instance/shopify-app-cli
 ```
 
-The `load-dev` command loads the version of Shopify App CLI that you cloned into `/path/to/instance/shopify-app-cli`.
-
-### Reload the production instance
+And run the local version of the Shopify App CLI:
 
 ```console
-$ shopify load-system
+# Run the local version by running the CLI binary directly
+$ cd shopify-app-cli
+$ ./bin/shopify help
 ```
 
-The `load-system` command resets the CLI to use the production instance.
+To make running the development version of the CLI easier, you can add an alias for it to your shell profile, for 
+example:
+
+```console
+alias shopify-dev='/path/to/instance/shopify-app-cli/bin/shopify'
+```
 
 ### Using a local copy of Partners Dashboard
 
@@ -29,17 +30,6 @@ The local partners dashboard can be used but you will need to run identity and p
 
 ```console
 $ SHOPIFY_APP_CLI_LOCAL_PARTNERS=1 shopify create
-```
-
-### VM testing
-
-A Vagrantfile is provided with some images for testing cross-platform. For more information see the [Vagrant docs](https://www.vagrantup.com/docs/). Here's how to test the install script on Ubuntu.
-
-```
-$ vagrant up ubuntu
-$ vagrant ssh ubuntu
-vagrant$ cd /vagrant
-vagrant$ eval "$(cat install.sh)"
 ```
 
 ### Ruby console
