@@ -111,7 +111,7 @@ end
 def download
   return if installed?
 
-  result = @ctx.system(&#39;curl&#39;, &#39;-o&#39;, download_path, DOWNLOAD_URLS[@ctx.os], chdir: ShopifyCli::ROOT)
+  result = @ctx.system(&#39;curl&#39;, &#39;-o&#39;, download_path, DOWNLOAD_URLS[@ctx.os], chdir: ShopifyCli::CACHE_DIR)
   @ctx.abort(@ctx.message(&#39;core.heroku.error.download&#39;)) unless result.success?
   @ctx.abort(@ctx.message(&#39;core.heroku.error.download&#39;)) unless File.exist?(download_path)
 end
@@ -130,7 +130,7 @@ end
 def install
   return if installed?
 
-  result = @ctx.system(&#39;tar&#39;, &#39;-xf&#39;, download_path, chdir: ShopifyCli::ROOT)
+  result = @ctx.system(&#39;tar&#39;, &#39;-xf&#39;, download_path, chdir: ShopifyCli::CACHE_DIR)
   @ctx.abort(@ctx.message(&#39;core.heroku.error.install&#39;)) unless result.success?
 
   @ctx.rm(download_path)

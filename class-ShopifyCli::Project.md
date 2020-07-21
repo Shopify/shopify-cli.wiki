@@ -54,7 +54,7 @@ will return true if the command line is currently within a project
 
 #### Returns
 
-*   `has_project` - boolean, true if there is a current project
+*   `has_current?` - boolean, true if there is a current project
 
 
 <details><summary>see source</summary><p>
@@ -82,7 +82,7 @@ internal project type loading, you should not normally need this.
 
 #### Example
 
-    type = ShopifyCli::Project.current_app_type
+    type = ShopifyCli::Project.current_project_type
 
 <details><summary>see source</summary><p>
 
@@ -90,7 +90,7 @@ internal project type loading, you should not normally need this.
 # File lib/shopify-cli/project.rb, line 60
 def current_project_type
   return unless has_current?
-  current.config[&#39;app_type&#39;].to_sym
+  current.config[&#39;project_type&#39;].to_sym
 end
 ```
 </p></details>
@@ -98,7 +98,7 @@ end
 ---
 
 ### write
-`write(ctx, app_type:, organization_id:, **identifiers)`
+`write(ctx, project_type:, organization_id:, **identifiers)`
 writes out the `.shopify-cli.yml` file. You should use this when creating a
 project type so that the rest of your project type commands will load in this
 project, in the future.
@@ -106,23 +106,23 @@ project, in the future.
 #### Parameters
 
 *   `ctx` - the current running context of your command
-*   `app_type` - a string or symbol of your app type name
-*   `organization_id` - the id of the organization that the app owned by. Used
-    for metrics
+*   `project_type` - a string or symbol of your project type name
+*   `organization_id` - the id of the partner organization that the app is
+    owned by. Used for metrics
 *   `identifiers` - an optional hash of other app identifiers
 
 
 #### Example
 
-    type = ShopifyCli::Project.current_app_type
+    type = ShopifyCli::Project.current_project_type
 
 <details><summary>see source</summary><p>
 
 ```ruby
 # File lib/shopify-cli/project.rb, line 81
-def write(ctx, app_type:, organization_id:, **identifiers)
+def write(ctx, project_type:, organization_id:, **identifiers)
   require &#39;yaml&#39; # takes 20ms, so deferred as late as possible.
-  content = Hash[{ app_type: app_type, organization_id: organization_id.to_i }
+  content = Hash[{ project_type: project_type, organization_id: organization_id.to_i }
     .merge(identifiers)
     .collect { |k, v| [k.to_s, v] }]
 
@@ -168,7 +168,11 @@ will read, parse and return the envfile for the project
 ```ruby
 # File lib/shopify-cli/project.rb, line 133
 def env
-  @env ||= Resources::EnvFile.read(directory)
+  @env ||= begin
+             Resources::EnvFile.read(directory)
+           rescue Errno::ENOENT
+             nil
+           end
 end
 ```
 </p></details>
@@ -197,13 +201,20 @@ will read, parse and return the .shopify-cli.yml for the project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 153
+# File lib/shopify-cli/project.rb, line 157
 def config
   @config ||= begin
     config = load_yaml_file(&#39;.shopify-cli.yml&#39;)
     unless config.is_a?(Hash)
       raise ShopifyCli::Abort, Context.message(&#39;core.project.error.cli_yaml.not_hash&#39;)
     end
+
+    # The app_type key was deprecated in favour of project_type, so replace it
+    if config.key?(&#39;app_type&#39;)
+      config[&#39;project_type&#39;] = config[&#39;app_type&#39;]
+      config.delete(&#39;app_type&#39;)
+    end
+
     config
   end
 end

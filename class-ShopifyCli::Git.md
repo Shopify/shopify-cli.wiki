@@ -70,10 +70,10 @@ def clone(repository, dest, ctx: Context.new)
   if Dir.exist?(dest)
     ctx.abort(ctx.message(&#39;core.git.error.directory_exists&#39;))
   else
-    CLI::UI::Frame.open(ctx.message(&#39;core.git.cloning&#39;, dest)) do
+    success_message = ctx.message(&#39;core.git.cloned&#39;, dest)
+    CLI::UI::Frame.open(ctx.message(&#39;core.git.cloning&#39;, repository, dest), success_text: success_message) do
       clone_progress(&#39;clone&#39;, &#39;--single-branch&#39;, repository, dest, ctx: ctx)
     end
-    ctx.done(ctx.message(&#39;core.git.cloned&#39;, dest))
   end
 end
 ```

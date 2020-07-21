@@ -18,9 +18,15 @@ resoures.
   - [getenv](#getenv)
   - [setenv](#setenv)
   - [write](#write)
+  - [chdir](#chdir)
+  - [dir_exist?](#dir_exist)
+  - [file_exist?](#file_exist)
+  - [cp_r](#cp_r)
+  - [cp](#cp)
   - [rename](#rename)
   - [rm](#rm)
   - [rm_r](#rm_r)
+  - [rm_rf](#rm_rf)
   - [mkdir_p](#mkdir_p)
   - [open_url!](#open_url!)
   - [print_task](#print_task)
@@ -152,15 +158,15 @@ end
 ### system?
 `system?()`
 will return true if the cli is being run from an installation, and not a
-development instance. See `#development?` for checking for development
-environment.
+development instance. The gem installation will not have a 'test' directory.
+See `#development?` for checking for development environment.
 
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 74
+# File lib/shopify-cli/context.rb, line 75
 def system?
-  ShopifyCli::INSTALL_DIR == ShopifyCli::ROOT
+  !Dir.exist?(File.join(ShopifyCli::ROOT, &#39;test&#39;))
 end
 ```
 </p></details>
@@ -174,7 +180,7 @@ will return true if the cli is running on your development instance.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 80
+# File lib/shopify-cli/context.rb, line 81
 def development?
   !system? &amp;&amp; !testing?
 end
@@ -190,7 +196,7 @@ will return true while tests are running, either locally or on CI
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 85
+# File lib/shopify-cli/context.rb, line 86
 def testing?
   ci? || ENV[&#39;TEST&#39;]
 end
@@ -206,7 +212,7 @@ will return true if the cli is being tested on CI
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 91
+# File lib/shopify-cli/context.rb, line 92
 def ci?
   ENV[&#39;CI&#39;]
 end
@@ -230,7 +236,7 @@ get a environment variable value by name.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 103
+# File lib/shopify-cli/context.rb, line 104
 def getenv(name)
   v = @env[name]
   v == &#39;&#39; ? nil : v
@@ -252,7 +258,7 @@ set a environment variable value by name.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 114
+# File lib/shopify-cli/context.rb, line 115
 def setenv(key, value)
   @env[key] = value
 end
@@ -279,9 +285,120 @@ context root unless the file path is absolute.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 129
+# File lib/shopify-cli/context.rb, line 130
 def write(fname, content)
   File.write(ctx_path(fname), content)
+end
+```
+</p></details>
+
+---
+
+### chdir
+`chdir(path)`
+will change directories and update the root, the filepath is relative to the
+command root unless absolute
+
+#### Parameters
+*   `path` - the file path to a directory, relative to the context root to
+    remove from the FS
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 139
+def chdir(path)
+  Dir.chdir(ctx_path(path))
+  self.root = ctx_path(path)
+end
+```
+</p></details>
+
+---
+
+### dir_exist?
+`dir_exist?(path)`
+checks if a directory exists, the filepath is relative to the command root
+unless absolute
+
+#### Parameters
+*   `path` - the file path to a directory, relative to the context root to
+    remove from the FS
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 149
+def dir_exist?(path)
+  Dir.exist?(ctx_path(path))
+end
+```
+</p></details>
+
+---
+
+### file_exist?
+`file_exist?(path)`
+checks if a file exists, the filepath is relative to the command root unless
+absolute
+
+#### Parameters
+*   `path` - the file path to a file, relative to the context root to remove
+    from the FS
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 158
+def file_exist?(path)
+  File.exist?(ctx_path(path))
+end
+```
+</p></details>
+
+---
+
+### cp_r
+`cp_r(from, to)`
+will recursively copy a directory from the FS, the filepath is relative to the
+command root unless absolute
+
+#### Parameters
+*   `from` - the path of the original file
+*   `to` - the destination path
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 169
+def cp_r(from, to)
+  FileUtils.cp_r(ctx_path(from), ctx_path(to))
+end
+```
+</p></details>
+
+---
+
+### cp
+`cp(from, to)`
+will copy a directory from the FS, the filepath is relative to the command
+root unless absolute
+
+#### Parameters
+*   `from` - the path of the original file
+*   `to` - the destination path
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 180
+def cp(from, to)
+  FileUtils.cp(ctx_path(from), ctx_path(to))
 end
 ```
 </p></details>
@@ -301,7 +418,7 @@ unless the path is absolute.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 140
+# File lib/shopify-cli/context.rb, line 191
 def rename(from, to)
   File.rename(ctx_path(from), ctx_path(to))
 end
@@ -322,7 +439,7 @@ root unless absolute.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 150
+# File lib/shopify-cli/context.rb, line 201
 def rm(fname)
   FileUtils.rm(ctx_path(fname))
 end
@@ -344,9 +461,31 @@ root unless absolute
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 160
+# File lib/shopify-cli/context.rb, line 211
 def rm_r(fname)
   FileUtils.rm_r(ctx_path(fname))
+end
+```
+</p></details>
+
+---
+
+### rm_rf
+`rm_rf(fname)`
+will force remove a directory from the FS, the filepath is relative to the
+command root unless absolute
+
+#### Parameters
+*   `fname` - the file path to a directory, relative to the context root to
+    remove from the FS
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 221
+def rm_rf(fname)
+  FileUtils.rm_rf(ctx_path(fname))
 end
 ```
 </p></details>
@@ -367,7 +506,7 @@ root unless absolute
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 172
+# File lib/shopify-cli/context.rb, line 233
 def mkdir_p(path)
   FileUtils.mkdir_p(path)
 end
@@ -388,7 +527,7 @@ on.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 182
+# File lib/shopify-cli/context.rb, line 243
 def open_url!(uri)
   help = message(&#39;core.context.open_url&#39;, uri)
   puts(help)
@@ -410,7 +549,7 @@ started.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 193
+# File lib/shopify-cli/context.rb, line 254
 def print_task(text)
   puts &quot;{{yellow:*}} #{text}&quot;
 end
@@ -430,7 +569,7 @@ a wrapper around Kernel.puts to allow for easy formatting
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 202
+# File lib/shopify-cli/context.rb, line 263
 def puts(*args)
   Kernel.puts(CLI::UI.fmt(*args))
 end
@@ -450,7 +589,7 @@ outputs a message, prefixed by a checkmark indicating that something completed
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 211
+# File lib/shopify-cli/context.rb, line 272
 def done(text)
   puts(&quot;{{v}} #{text}&quot;)
 end
@@ -471,7 +610,7 @@ red x
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 221
+# File lib/shopify-cli/context.rb, line 282
 def abort(text)
   raise ShopifyCli::Abort, &quot;{{x}} #{text}&quot;
 end
@@ -492,7 +631,7 @@ console if you have `DEBUG=1` set in your shell environment.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 231
+# File lib/shopify-cli/context.rb, line 292
 def debug(text)
   puts(&quot;{{red:DEBUG}} #{text}&quot;) if getenv(&#39;DEBUG&#39;)
 end
@@ -513,7 +652,7 @@ proxy call to Context.message.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 240
+# File lib/shopify-cli/context.rb, line 301
 def message(key, *params)
   Context.message(key, *params)
 end
@@ -530,7 +669,7 @@ computer architecture and operating system
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 246
+# File lib/shopify-cli/context.rb, line 307
 def uname
   @uname ||= RbConfig::CONFIG[&quot;host&quot;]
 end
@@ -561,7 +700,7 @@ without capturing it
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 264
+# File lib/shopify-cli/context.rb, line 325
 def system(*args, **kwargs)
   CLI::Kit::System.system(*args, env: @env, **kwargs)
 end
@@ -594,7 +733,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 284
+# File lib/shopify-cli/context.rb, line 345
 def capture2(*args, **kwargs)
   CLI::Kit::System.capture2(*args, env: @env, **kwargs)
 end
@@ -627,7 +766,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 304
+# File lib/shopify-cli/context.rb, line 365
 def capture2e(*args, **kwargs)
   CLI::Kit::System.capture2e(*args, env: @env, **kwargs)
 end
@@ -661,7 +800,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 325
+# File lib/shopify-cli/context.rb, line 386
 def capture3(*args, **kwargs)
   CLI::Kit::System.capture3(*args, env: @env, **kwargs)
 end
@@ -683,7 +822,7 @@ captures the info signal (ctrl-T) and provide a handler to it.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 337
+# File lib/shopify-cli/context.rb, line 398
 def on_siginfo
   # Reset any previous SIGINFO handling we had so the only action we take is the given block
   trap(&#39;INFO&#39;, &#39;DEFAULT&#39;)

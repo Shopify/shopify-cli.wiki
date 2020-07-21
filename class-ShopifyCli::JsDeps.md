@@ -25,7 +25,7 @@ Proxy to instance method ShopifyCli::JsDeps.new.install.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/js_deps.rb, line 23
+# File lib/shopify-cli/js_deps.rb, line 24
 def self.install(ctx, verbose = false)
   new(ctx: ctx).install(verbose)
 end
@@ -53,12 +53,18 @@ on the project's settings.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/js_deps.rb, line 38
+# File lib/shopify-cli/js_deps.rb, line 39
 def install(verbose = false)
-  CLI::UI::Frame.open(ctx.message(&#39;core.js_deps.installing&#39;, yarn? ? &#39;yarn&#39; : &#39;npm&#39;)) do
-    yarn? ? yarn(verbose) : npm(verbose)
+  title = ctx.message(&#39;core.js_deps.installing&#39;, @system.package_manager)
+  success = ctx.message(&#39;core.js_deps.installed&#39;)
+  failure = ctx.message(&#39;core.js_deps.error.install_error&#39;, @system.package_manager)
+
+  CLI::UI::Frame.open(title, success_text: success, failure_text: failure) do
+    @system.call(
+      yarn: -&gt; { yarn(verbose) },
+      npm: -&gt; { npm(verbose) }
+    )
   end
-  ctx.done(ctx.message(&#39;core.js_deps.installed&#39;))
 end
 ```
 </p></details>

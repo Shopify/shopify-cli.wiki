@@ -7,7 +7,7 @@ that these concerns are taken care of.
 ## Class Methods
 
 ### query
-`query(ctx, query_name, api_version: nil, shop: nil, **variables)`
+`query(ctx, query_name, shop:, api_version: nil, **variables)`
 issues a graphql query or mutation to the Shopify Admin API. It loads a
 graphql query from a file so that you do not need to use large unwieldy query
 strings.
@@ -45,8 +45,7 @@ strings.
 
 ```ruby
 # File lib/shopify-cli/admin_api.rb, line 40
-def query(ctx, query_name, api_version: nil, shop: nil, **variables)
-  shop ||= Project.current.env.shop
+def query(ctx, query_name, shop:, api_version: nil, **variables)
   authenticated_req(ctx, shop) do
     api_client(ctx, api_version, shop).query(query_name, variables: variables)
   end
