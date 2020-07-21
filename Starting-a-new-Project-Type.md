@@ -75,4 +75,6 @@ end
 
 So now we have a creator class ready, if you have your development instance loaded in your console, you should be able to run `shopify create foo`. That will create a new directory with an index.html file inside of it as well as a `.shopify-app-cli` file, indicating the project type.
 
-If you want to see your project listed in the `shopify create` command then you can delete the `hidden_project_type` line from `Foo::Project`.
+If you want to see your project listed in the `shopify create` command then you can delete the `hidden_feature` line from `Foo::Project`.
+
+To see more about `hidden_feature` please see the [feature sets page](https://github.com/Shopify/shopify-app-cli/wiki/Feature-Sets#hidden_feature)
