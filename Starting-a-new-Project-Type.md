@@ -9,9 +9,10 @@ First create a new folder `lib/project_types/<type name>`. This type name will s
 # frozen_string_literal: true
 module Foo
   class Project < ShopifyCli::ProjectType
-    # hidden_project_type will hide this type from the create command so that users
+    # hidden_feature will hide this type from the create command so that users
     # wont discover it while you are developing it.
-    hidden_project_type
+    hidden_feature
+    # hidden_feature(feature_set: :foo_project) can be used to conditionally show this project type
 
     # creator defines the class to be loaded to create your app along with a title for it
     creator 'Foo App', 'Foo::Commands::Create'
