@@ -9,6 +9,7 @@
   - [Commands and subcommands](https://github.com/Shopify/shopify-app-cli/wiki/Starting-a-New-Command)
   - [Tasks](https://github.com/Shopify/shopify-app-cli/wiki/Tasks)
   - [Forms](https://github.com/Shopify/shopify-app-cli/wiki/Form-Input)
+  - [Feature Sets](https://github.com/Shopify/shopify-app-cli/wiki/Feature-Sets)
   - [Core APIs](https://github.com/Shopify/shopify-app-cli/wiki/Core-APIs)
 - [Metrics](https://github.com/Shopify/shopify-app-cli/wiki/Monorail-Metrics)
 - [Tests](https://github.com/Shopify/shopify-app-cli/wiki/Tests)
