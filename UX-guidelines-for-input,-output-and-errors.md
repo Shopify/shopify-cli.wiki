@@ -3,7 +3,7 @@ The CLI is meant to be an interactive tool. It can prompt users for input requir
 ## Text formatting
 You can and should use ANSI color, and styles (bold, italic, and underline) to make text easier to understand and highlight important elements.
 
-## Unicode and non-ASCII characters
+### Unicode and non-ASCII characters
 Although modern terminals support Unicode characters and emoji, the traditional terminal application in Windows (`cmd.exe`) does not. For compatibility, it is best to use only the basic alphanumeric character set with common punctuation ([ASCII printable characters](https://en.wikipedia.org/wiki/ASCII#Printable_characters)). Some symbols are available as noted below — they are translated for Windows users.
 
 Unlike on the web, avoid special punctuation like em dashes `–` and the ellipsis `…`, and instead use a regular hyphen `-` for an en dash, double hyphen `--` for an em dash, and three periods `...` instead of the ellipsis character.
