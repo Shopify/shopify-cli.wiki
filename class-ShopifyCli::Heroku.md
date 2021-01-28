@@ -111,7 +111,7 @@ end
 def download
   return if installed?
 
-  result = @ctx.system(&#39;curl&#39;, &#39;-o&#39;, download_path, DOWNLOAD_URLS[@ctx.os], chdir: ShopifyCli::CACHE_DIR)
+  result = @ctx.system(&#39;curl&#39;, &#39;-o&#39;, download_path, DOWNLOAD_URLS[@ctx.os], chdir: ShopifyCli.cache_dir)
   @ctx.abort(@ctx.message(&#39;core.heroku.error.download&#39;)) unless result.success?
   @ctx.abort(@ctx.message(&#39;core.heroku.error.download&#39;)) unless File.exist?(download_path)
 end
@@ -130,7 +130,11 @@ end
 def install
   return if installed?
 
-  result = @ctx.system(&#39;tar&#39;, &#39;-xf&#39;, download_path, chdir: ShopifyCli::CACHE_DIR)
+  result = if @ctx.windows?
+    @ctx.system(&quot;\&quot;#{download_path}\&quot;&quot;)
+  else
+    @ctx.system(&#39;tar&#39;, &#39;-xf&#39;, download_path, chdir: ShopifyCli.cache_dir)
+  end
   @ctx.abort(@ctx.message(&#39;core.heroku.error.install&#39;)) unless result.success?
 
   @ctx.rm(download_path)
@@ -146,7 +150,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/heroku.rb, line 53
+# File lib/shopify-cli/heroku.rb, line 57
 def select_existing_app(app_name)
   result = @ctx.system(heroku_command, &#39;git:remote&#39;, &#39;-a&#39;, app_name)
 
@@ -164,7 +168,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/heroku.rb, line 60
+# File lib/shopify-cli/heroku.rb, line 64
 def whoami
   output, status = @ctx.capture2e(heroku_command, &#39;whoami&#39;)
   return output.strip if status.success?

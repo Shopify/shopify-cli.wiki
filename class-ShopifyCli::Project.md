@@ -8,6 +8,7 @@ project config `.shopify-cli.yml`.
   - [current_project_type](#current_project_type)
   - [write](#write)
   - [project_name](#project_name)
+  - [clear](#clear)
 - [Instance Methods](#instance-methods)
   - [env](#env)
   - [config](#config)
@@ -16,9 +17,14 @@ project config `.shopify-cli.yml`.
 ## Class Methods
 
 ### current
-`current()`
+`current(force_reload: false)`
 will get an instance of the project that the user is currently operating on.
 This is used for access to project resources.
+
+#### Parameters
+
+*   `force_reload` - whether to force a reload of the project files
+
 
 #### Returns
 
@@ -39,8 +45,9 @@ This is used for access to project resources.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 32
-def current
+# File lib/shopify-cli/project.rb, line 35
+def current(force_reload: false)
+  clear if force_reload
   at(Dir.pwd)
 end
 ```
@@ -60,7 +67,7 @@ will return true if the command line is currently within a project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 43
+# File lib/shopify-cli/project.rb, line 47
 def has_current?
   !directory(Dir.pwd).nil?
 end
@@ -87,7 +94,7 @@ internal project type loading, you should not normally need this.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 60
+# File lib/shopify-cli/project.rb, line 64
 def current_project_type
   return unless has_current?
   current.config[&#39;project_type&#39;].to_sym
@@ -119,14 +126,16 @@ project, in the future.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 81
+# File lib/shopify-cli/project.rb, line 85
 def write(ctx, project_type:, organization_id:, **identifiers)
   require &#39;yaml&#39; # takes 20ms, so deferred as late as possible.
   content = Hash[{ project_type: project_type, organization_id: organization_id.to_i }
     .merge(identifiers)
     .collect { |k, v| [k.to_s, v] }]
+  content[&#39;shopify_organization&#39;] = true if Shopifolk.acting_as_shopify_organization?
 
   ctx.write(&#39;.shopify-cli.yml&#39;, YAML.dump(content))
+  clear
 end
 ```
 </p></details>
@@ -139,9 +148,25 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 90
+# File lib/shopify-cli/project.rb, line 96
 def project_name
   File.basename(current.directory)
+end
+```
+</p></details>
+
+---
+
+### clear
+`clear()`
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/project.rb, line 100
+def clear
+  @at = nil
+  @dir = nil
 end
 ```
 </p></details>
@@ -166,7 +191,7 @@ will read, parse and return the envfile for the project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 133
+# File lib/shopify-cli/project.rb, line 144
 def env
   @env ||= begin
              Resources::EnvFile.read(directory)
@@ -201,12 +226,12 @@ will read, parse and return the .shopify-cli.yml for the project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 157
+# File lib/shopify-cli/project.rb, line 168
 def config
   @config ||= begin
     config = load_yaml_file(&#39;.shopify-cli.yml&#39;)
     unless config.is_a?(Hash)
-      raise ShopifyCli::Abort, Context.message(&#39;core.project.error.cli_yaml.not_hash&#39;)
+      raise ShopifyCli::Abort, Context.message(&#39;core.yaml.error.not_hash&#39;, &#39;.shopify-cli.yml&#39;)
     end
 
     # The app_type key was deprecated in favour of project_type, so replace it

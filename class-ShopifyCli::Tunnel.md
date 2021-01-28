@@ -33,7 +33,7 @@ operation was successful or not
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/tunnel.rb, line 38
+# File lib/shopify-cli/tunnel.rb, line 39
 def stop(ctx)
   if ShopifyCli::ProcessSupervision.running?(:ngrok)
     if ShopifyCli::ProcessSupervision.stop(:ngrok)
@@ -70,17 +70,22 @@ also output the success of this operation
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/tunnel.rb, line 63
+# File lib/shopify-cli/tunnel.rb, line 64
 def start(ctx, port: PORT)
   install(ctx)
-  process = ShopifyCli::ProcessSupervision.start(:ngrok, ngrok_command(port))
-  log = fetch_url(ctx, process.log_path)
-  if log.account
-    ctx.puts(ctx.message(&#39;core.tunnel.start_with_account&#39;, log.url, log.account))
+  url, account, seconds_remaining = start_ngrok(ctx, port)
+  if account
+    ctx.puts(ctx.message(&#39;core.tunnel.start_with_account&#39;, url, account))
   else
-    ctx.puts(ctx.message(&#39;core.tunnel.start&#39;, log.url))
+    if seconds_remaining &lt;= 0
+      ctx.puts(ctx.message(&#39;core.tunnel.timed_out&#39;))
+      url, _account, seconds_remaining = restart_ngrok(ctx, port)
+    end
+    ctx.puts(ctx.message(&#39;core.tunnel.start&#39;, url))
+    ctx.puts(ctx.message(&#39;core.tunnel.will_timeout&#39;, seconds_to_hm(seconds_remaining)))
+    ctx.puts(ctx.message(&#39;core.tunnel.signup_suggestion&#39;, ShopifyCli::TOOL_NAME))
   end
-  log.url
+  url
 end
 ```
 </p></details>
@@ -101,10 +106,10 @@ extended ngrok features
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/tunnel.rb, line 84
+# File lib/shopify-cli/tunnel.rb, line 90
 def auth(ctx, token)
   install(ctx)
-  ctx.system(File.join(ShopifyCli::CACHE_DIR, &#39;ngrok&#39;), &#39;authtoken&#39;, token)
+  ctx.system(File.join(ShopifyCli.cache_dir, &#39;ngrok&#39;), &#39;authtoken&#39;, token)
 end
 ```
 </p></details>
@@ -123,7 +128,7 @@ will return the statistics of the current running tunnels
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/tunnel.rb, line 96
+# File lib/shopify-cli/tunnel.rb, line 102
 def stats
   response = Net::HTTP.get_response(NGROK_TUNNELS_URI)
   JSON.parse(response.body)
@@ -147,7 +152,7 @@ will return the urls of the current running tunnels
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/tunnel.rb, line 110
+# File lib/shopify-cli/tunnel.rb, line 116
 def urls
   tunnels = stats.dig(TUNNELS_FIELD)
   tunnels.map { |tunnel| tunnel.dig(PUBLIC_URL_FIELD) }

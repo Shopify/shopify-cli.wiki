@@ -1,9 +1,9 @@
 ProcessSupervision wraps a running process spawned by `exec` and keeps track
 if its `pid` and keeps a log file for it as well
 
-- [Constants](#constants)
 - [Attributes](#attributes)
 - [Class Methods](#class-methods)
+  - [run_dir](#run_dir)
   - [for_ident](#for_ident)
   - [start](#start)
   - [stop](#stop)
@@ -12,10 +12,6 @@ if its `pid` and keeps a log file for it as well
   - [stop](#stop)
   - [alive?](#alive)
   - [write](#write)
-
-## Constants
-- `RUN_DIR` is the directory where the pid and logfile are kept
-
 
 ## Attributes
 - `identifier` a string or a symbol to identify this process by
@@ -30,6 +26,22 @@ if its `pid` and keeps a log file for it as well
 
 
 ## Class Methods
+
+### run_dir
+`run_dir()`
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/process_supervision.rb, line 20
+def run_dir
+  # is the directory where the pid and logfile are kept
+  File.join(ShopifyCli.cache_dir, &#39;sv&#39;)
+end
+```
+</p></details>
+
+---
 
 ### for_ident
 `for_ident(identifier)`
@@ -51,9 +63,9 @@ running.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 36
+# File lib/shopify-cli/process_supervision.rb, line 38
 def for_ident(identifier)
-  pid, time = File.read(File.join(RUN_DIR, &quot;#{identifier}.pid&quot;)).split(&#39;:&#39;)
+  pid, time = File.read(File.join(ShopifyCli::ProcessSupervision.run_dir, &quot;#{identifier}.pid&quot;)).split(&#39;:&#39;)
   new(identifier, pid: Integer(pid), time: time)
 rescue Errno::ENOENT
   nil
@@ -83,18 +95,40 @@ This process will keep running beyond the command running so be careful!
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 57
+# File lib/shopify-cli/process_supervision.rb, line 59
 def start(identifier, args)
   return for_ident(identifier) if running?(identifier)
-  fork do
-    pid_file = new(identifier, pid: Process.pid)
+
+  # Windows doesn&#39;t support forking process without extra gems, so we resort to spawning a new child process -
+  # that means that it dies along with the original process if it is interrupted. On UNIX, we fork the process so
+  # that it doesn&#39;t have to be restarted on every run.
+  if Context.new.windows?
+    pid_file = new(identifier)
+
+    # Make sure the file exists and is empty, otherwise Windows fails
+    File.open(pid_file.log_path, &#39;w&#39;) {}
+    pid = Process.spawn(
+      *args,
+      out: pid_file.log_path,
+      err: pid_file.log_path,
+      in: Context.new.windows? ? &quot;nul&quot; : &quot;/dev/null&quot;,
+    )
+    pid_file.pid = pid
     pid_file.write
-    STDOUT.reopen(pid_file.log_path, &quot;w&quot;)
-    STDERR.reopen(pid_file.log_path, &quot;w&quot;)
-    STDIN.reopen(&quot;/dev/null&quot;, &quot;r&quot;)
-    Process.setsid
-    exec(*args)
+
+    Process.detach(pid)
+  else
+    fork do
+      pid_file = new(identifier, pid: Process.pid)
+      pid_file.write
+      STDOUT.reopen(pid_file.log_path, &quot;w&quot;)
+      STDERR.reopen(pid_file.log_path, &quot;w&quot;)
+      STDIN.reopen(&quot;/dev/null&quot;, &quot;r&quot;)
+      Process.setsid
+      exec(*args)
+    end
   end
+
   sleep(0.1)
   for_ident(identifier)
 end
@@ -120,7 +154,7 @@ will attempt to shutdown a running process
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 83
+# File lib/shopify-cli/process_supervision.rb, line 107
 def stop(identifier)
   process = for_ident(identifier)
   return false unless process
@@ -148,7 +182,7 @@ will help identify if your process is still running in the background.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 100
+# File lib/shopify-cli/process_supervision.rb, line 124
 def running?(identifier)
   process = for_ident(identifier)
   return false unless process
@@ -165,6 +199,11 @@ end
 `stop()`
 will attempt to shutdown a running process
 
+#### Parameters
+
+*   `ctx` - the context of this command
+
+
 #### Returns
 
 *   `stopped` - [true, false]
@@ -173,10 +212,10 @@ will attempt to shutdown a running process
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 122
+# File lib/shopify-cli/process_supervision.rb, line 151
 def stop
-  unlink
   kill_proc
+  unlink
   true
 rescue
   false
@@ -198,7 +237,7 @@ will help identify if your process is still running in the background.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 137
+# File lib/shopify-cli/process_supervision.rb, line 166
 def alive?
   stat(pid)
 end
@@ -214,7 +253,7 @@ persists the pidfile
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/process_supervision.rb, line 144
+# File lib/shopify-cli/process_supervision.rb, line 173
 def write
   FileUtils.mkdir_p(File.dirname(pid_path))
   File.write(pid_path, &quot;#{pid}:#{time}&quot;)

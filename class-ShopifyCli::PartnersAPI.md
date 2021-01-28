@@ -4,6 +4,7 @@ schema.
 - [Constants](#constants)
 - [Class Methods](#class-methods)
   - [query](#query)
+  - [partners_url_for](#partners_url_for)
 - [Instance Methods](#instance-methods)
   - [auth_headers](#auth_headers)
 
@@ -29,7 +30,7 @@ large unwieldy query strings. It also handles authentication for you as well.
 *   `ctx`: running context from your command
 *   `query_name`: name of the query you want to use, loaded from the
     `lib/graphql` directory.
-*   `**variable`: a hash of variables to be supplied to the query ro mutation
+*   `**variables`: a hash of variables to be supplied to the query or mutation
 
 
 #### Raises
@@ -64,6 +65,24 @@ end
 
 ---
 
+### partners_url_for
+`partners_url_for(organization_id, api_client_id, local_debug)`
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/partners_api.rb, line 53
+def partners_url_for(organization_id, api_client_id, local_debug)
+  if ShopifyCli::Shopifolk.acting_as_shopify_organization?
+    organization_id = &#39;internal&#39;
+  end
+  &quot;#{partners_endpoint(local_debug)}/#{organization_id}/apps/#{api_client_id}&quot;
+end
+```
+</p></details>
+
+---
+
 ## Instance Methods
 
 ### auth_headers
@@ -72,7 +91,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 110
+# File lib/shopify-cli/partners_api.rb, line 126
 def auth_headers(token)
   { Authorization: &quot;Bearer #{token}&quot; }
 end

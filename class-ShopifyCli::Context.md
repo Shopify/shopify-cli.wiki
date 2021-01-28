@@ -3,6 +3,7 @@ environment, output, system and file operations. It is useful to have the
 context especially in tests so that you have a single access point to these
 resoures.
 
+- [Constants](#constants)
 - [Attributes](#attributes)
 - [Class Methods](#class-methods)
   - [load_messages](#load_messages)
@@ -11,6 +12,7 @@ resoures.
   - [os](#os)
   - [mac?](#mac)
   - [linux?](#linux)
+  - [windows?](#windows)
   - [system?](#system)
   - [development?](#development)
   - [testing?](#testing)
@@ -41,6 +43,14 @@ resoures.
   - [capture2e](#capture2e)
   - [capture3](#capture3)
   - [on_siginfo](#on_siginfo)
+  - [which](#which)
+  - [new_version](#new_version)
+
+## Constants
+- `GEM_LATEST_URI` 
+- `VERSION_CHECK_SECTION` 
+- `LAST_CHECKED_AT_FIELD` 
+- `VERSION_CHECK_INTERVAL` 
 
 ## Attributes
 - `messages` 
@@ -67,7 +77,7 @@ more information.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 23
+# File lib/shopify-cli/context.rb, line 29
 def load_messages(messages)
   @messages ||= {}
   @messages = @messages.merge(messages) do |key|
@@ -92,7 +102,7 @@ message is available.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 35
+# File lib/shopify-cli/context.rb, line 41
 def message(key, *params)
   key_parts = key.split(&#39;.&#39;).map(&amp;:to_sym)
   str = Context.messages.dig(*key_parts)
@@ -112,11 +122,12 @@ will return which operating system that the cli is running on [:mac, :linux]
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 55
+# File lib/shopify-cli/context.rb, line 61
 def os
   host = uname
   return :mac if /darwin/.match(host)
   return :linux if /linux/.match(host)
+  return :windows if /mingw32/.match(host)
 end
 ```
 </p></details>
@@ -130,7 +141,7 @@ will return true if the cli is running on an apple computer.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 62
+# File lib/shopify-cli/context.rb, line 69
 def mac?
   os == :mac
 end
@@ -146,9 +157,25 @@ will return true if the cli is running on a linux distro
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 67
+# File lib/shopify-cli/context.rb, line 74
 def linux?
   os == :linux
+end
+```
+</p></details>
+
+---
+
+### windows?
+`windows?()`
+will return true if the cli is running on Windows
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 79
+def windows?
+  os == :windows
 end
 ```
 </p></details>
@@ -164,7 +191,7 @@ See `#development?` for checking for development environment.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 75
+# File lib/shopify-cli/context.rb, line 87
 def system?
   !Dir.exist?(File.join(ShopifyCli::ROOT, &#39;test&#39;))
 end
@@ -180,7 +207,7 @@ will return true if the cli is running on your development instance.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 81
+# File lib/shopify-cli/context.rb, line 93
 def development?
   !system? &amp;&amp; !testing?
 end
@@ -196,7 +223,7 @@ will return true while tests are running, either locally or on CI
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 86
+# File lib/shopify-cli/context.rb, line 98
 def testing?
   ci? || ENV[&#39;TEST&#39;]
 end
@@ -212,7 +239,7 @@ will return true if the cli is being tested on CI
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 92
+# File lib/shopify-cli/context.rb, line 104
 def ci?
   ENV[&#39;CI&#39;]
 end
@@ -236,7 +263,7 @@ get a environment variable value by name.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 104
+# File lib/shopify-cli/context.rb, line 116
 def getenv(name)
   v = @env[name]
   v == &#39;&#39; ? nil : v
@@ -258,7 +285,7 @@ set a environment variable value by name.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 115
+# File lib/shopify-cli/context.rb, line 127
 def setenv(key, value)
   @env[key] = value
 end
@@ -285,7 +312,7 @@ context root unless the file path is absolute.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 130
+# File lib/shopify-cli/context.rb, line 142
 def write(fname, content)
   File.write(ctx_path(fname), content)
 end
@@ -307,7 +334,7 @@ command root unless absolute
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 139
+# File lib/shopify-cli/context.rb, line 151
 def chdir(path)
   Dir.chdir(ctx_path(path))
   self.root = ctx_path(path)
@@ -330,7 +357,7 @@ unless absolute
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 149
+# File lib/shopify-cli/context.rb, line 161
 def dir_exist?(path)
   Dir.exist?(ctx_path(path))
 end
@@ -352,7 +379,7 @@ absolute
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 158
+# File lib/shopify-cli/context.rb, line 170
 def file_exist?(path)
   File.exist?(ctx_path(path))
 end
@@ -374,7 +401,7 @@ command root unless absolute
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 169
+# File lib/shopify-cli/context.rb, line 181
 def cp_r(from, to)
   FileUtils.cp_r(ctx_path(from), ctx_path(to))
 end
@@ -396,7 +423,7 @@ root unless absolute
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 180
+# File lib/shopify-cli/context.rb, line 192
 def cp(from, to)
   FileUtils.cp(ctx_path(from), ctx_path(to))
 end
@@ -418,7 +445,7 @@ unless the path is absolute.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 191
+# File lib/shopify-cli/context.rb, line 203
 def rename(from, to)
   File.rename(ctx_path(from), ctx_path(to))
 end
@@ -439,7 +466,7 @@ root unless absolute.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 201
+# File lib/shopify-cli/context.rb, line 213
 def rm(fname)
   FileUtils.rm(ctx_path(fname))
 end
@@ -461,7 +488,7 @@ root unless absolute
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 211
+# File lib/shopify-cli/context.rb, line 223
 def rm_r(fname)
   FileUtils.rm_r(ctx_path(fname))
 end
@@ -483,7 +510,7 @@ command root unless absolute
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 221
+# File lib/shopify-cli/context.rb, line 233
 def rm_rf(fname)
   FileUtils.rm_rf(ctx_path(fname))
 end
@@ -506,7 +533,7 @@ root unless absolute
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 233
+# File lib/shopify-cli/context.rb, line 245
 def mkdir_p(path)
   FileUtils.mkdir_p(path)
 end
@@ -527,7 +554,7 @@ on.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 243
+# File lib/shopify-cli/context.rb, line 255
 def open_url!(uri)
   help = message(&#39;core.context.open_url&#39;, uri)
   puts(help)
@@ -549,7 +576,7 @@ started.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 254
+# File lib/shopify-cli/context.rb, line 266
 def print_task(text)
   puts &quot;{{yellow:*}} #{text}&quot;
 end
@@ -569,7 +596,7 @@ a wrapper around Kernel.puts to allow for easy formatting
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 263
+# File lib/shopify-cli/context.rb, line 275
 def puts(*args)
   Kernel.puts(CLI::UI.fmt(*args))
 end
@@ -589,7 +616,7 @@ outputs a message, prefixed by a checkmark indicating that something completed
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 272
+# File lib/shopify-cli/context.rb, line 284
 def done(text)
   puts(&quot;{{v}} #{text}&quot;)
 end
@@ -610,7 +637,7 @@ red x
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 282
+# File lib/shopify-cli/context.rb, line 294
 def abort(text)
   raise ShopifyCli::Abort, &quot;{{x}} #{text}&quot;
 end
@@ -631,7 +658,7 @@ console if you have `DEBUG=1` set in your shell environment.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 292
+# File lib/shopify-cli/context.rb, line 304
 def debug(text)
   puts(&quot;{{red:DEBUG}} #{text}&quot;) if getenv(&#39;DEBUG&#39;)
 end
@@ -652,7 +679,7 @@ proxy call to Context.message.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 301
+# File lib/shopify-cli/context.rb, line 313
 def message(key, *params)
   Context.message(key, *params)
 end
@@ -669,7 +696,7 @@ computer architecture and operating system
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 307
+# File lib/shopify-cli/context.rb, line 319
 def uname
   @uname ||= RbConfig::CONFIG[&quot;host&quot;]
 end
@@ -700,7 +727,7 @@ without capturing it
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 325
+# File lib/shopify-cli/context.rb, line 337
 def system(*args, **kwargs)
   CLI::Kit::System.system(*args, env: @env, **kwargs)
 end
@@ -733,7 +760,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 345
+# File lib/shopify-cli/context.rb, line 357
 def capture2(*args, **kwargs)
   CLI::Kit::System.capture2(*args, env: @env, **kwargs)
 end
@@ -766,7 +793,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 365
+# File lib/shopify-cli/context.rb, line 377
 def capture2e(*args, **kwargs)
   CLI::Kit::System.capture2e(*args, env: @env, **kwargs)
 end
@@ -800,7 +827,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 386
+# File lib/shopify-cli/context.rb, line 398
 def capture3(*args, **kwargs)
   CLI::Kit::System.capture3(*args, env: @env, **kwargs)
 end
@@ -822,7 +849,7 @@ captures the info signal (ctrl-T) and provide a handler to it.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 398
+# File lib/shopify-cli/context.rb, line 410
 def on_siginfo
   # Reset any previous SIGINFO handling we had so the only action we take is the given block
   trap(&#39;INFO&#39;, &#39;DEFAULT&#39;)
@@ -843,6 +870,70 @@ def on_siginfo
     rescue Interrupt
       exit(0)
     end
+  end
+end
+```
+</p></details>
+
+---
+
+### which
+`which(cmd)`
+Checks if the given command exists in the system
+
+#### Parameters
+*   `cmd`: The command to test
+
+
+#### Returns The path of the executable if it is found
+
+@todo This is currently a duplicate of CLI::Kit::System.which() - we should
+make that method public when we make
+    Kit changes and make this a wrapper instead.
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 443
+def which(cmd)
+  exts = ENV[&#39;PATHEXT&#39;] ? ENV[&#39;PATHEXT&#39;].split(&#39;;&#39;) : [&#39;&#39;]
+  ENV[&#39;PATH&#39;].split(File::PATH_SEPARATOR).each do |path|
+    exts.each do |ext|
+      exe = File.join(File.expand_path(path), &quot;#{cmd}#{ext}&quot;)
+      return exe if File.executable?(exe) &amp;&amp; !File.directory?(exe)
+    end
+  end
+
+  nil
+end
+```
+</p></details>
+
+---
+
+### new_version
+`new_version()`
+Checks if there's a newer version of the CLI available and returns version
+string if this should be conveyed to the user (i.e., if it's been over 24
+hours since last check)
+
+#### Parameters
+
+#### Returns
+*   `version`: string of newer version available, IFF new version is available
+    AND it's time to inform user,
+        : nil otherwise
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 464
+def new_version
+  if (time_of_last_check + VERSION_CHECK_INTERVAL) &lt; (now = Time.now.to_i)
+    update_time_of_last_check(now)
+    latest_version = retrieve_latest_gem_version
+    latest_version unless latest_version == ShopifyCli::VERSION
   end
 end
 ```
