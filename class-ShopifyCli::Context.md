@@ -45,6 +45,7 @@ resoures.
   - [on_siginfo](#on_siginfo)
   - [which](#which)
   - [new_version](#new_version)
+  - [executable_file_extension](#executable_file_extension)
 
 ## Constants
 - `GEM_LATEST_URI` 
@@ -717,7 +718,7 @@ without capturing it
 
 
 #### Returns
-*   `status`: boolean success status of the command execution
+*   `status`: The `Process::Status` result of the command execution.
 
 
 #### Usage
@@ -729,7 +730,11 @@ without capturing it
 ```ruby
 # File lib/shopify-cli/context.rb, line 337
 def system(*args, **kwargs)
-  CLI::Kit::System.system(*args, env: @env, **kwargs)
+  process_status = CLI::Kit::System.system(*args, env: @env, **kwargs)
+  unless process_status.success?
+    abort(&quot;System call failed: #{args.join(&#39; &#39;)}&quot;)
+  end
+  process_status
 end
 ```
 </p></details>
@@ -760,7 +765,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 357
+# File lib/shopify-cli/context.rb, line 361
 def capture2(*args, **kwargs)
   CLI::Kit::System.capture2(*args, env: @env, **kwargs)
 end
@@ -793,7 +798,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 377
+# File lib/shopify-cli/context.rb, line 381
 def capture2e(*args, **kwargs)
   CLI::Kit::System.capture2e(*args, env: @env, **kwargs)
 end
@@ -827,7 +832,7 @@ the command without output to the console
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 398
+# File lib/shopify-cli/context.rb, line 402
 def capture3(*args, **kwargs)
   CLI::Kit::System.capture3(*args, env: @env, **kwargs)
 end
@@ -849,7 +854,7 @@ captures the info signal (ctrl-T) and provide a handler to it.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 410
+# File lib/shopify-cli/context.rb, line 414
 def on_siginfo
   # Reset any previous SIGINFO handling we had so the only action we take is the given block
   trap(&#39;INFO&#39;, &#39;DEFAULT&#39;)
@@ -894,7 +899,7 @@ make that method public when we make
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 443
+# File lib/shopify-cli/context.rb, line 447
 def which(cmd)
   exts = ENV[&#39;PATHEXT&#39;] ? ENV[&#39;PATHEXT&#39;].split(&#39;;&#39;) : [&#39;&#39;]
   ENV[&#39;PATH&#39;].split(File::PATH_SEPARATOR).each do |path|
@@ -928,12 +933,42 @@ hours since last check)
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/context.rb, line 464
+# File lib/shopify-cli/context.rb, line 468
 def new_version
   if (time_of_last_check + VERSION_CHECK_INTERVAL) &lt; (now = Time.now.to_i)
     update_time_of_last_check(now)
     latest_version = retrieve_latest_gem_version
     latest_version unless latest_version == ShopifyCli::VERSION
+  end
+end
+```
+</p></details>
+
+---
+
+### executable_file_extension
+`executable_file_extension(ext = '.exe')`
+Returns file extension depending on OS since windows has multiple extensions,
+the default is .exe unless otherwise specified
+
+#### Parameters
+*   ext: optional extension for windows file
+
+
+#### Returns
+*   ext: string for file extension on windows
+        : empty string otherwise
+
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/context.rb, line 485
+def executable_file_extension(ext = &#39;.exe&#39;)
+  if windows?
+    ext
+  else
+    &#39;&#39;
   end
 end
 ```
