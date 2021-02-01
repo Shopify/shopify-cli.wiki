@@ -9,4 +9,7 @@ The Shopify App CLI has a set of core APIs that simplify the process of extendin
 - [ShopifyCli::PartnersAPI](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::PartnersAPI)
 - [ShopifyCli::ProcessSupervision](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::ProcessSupervision)
 - [ShopifyCli::Project](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::Project)
+- [ShopifyCli::Result::Success](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::Result::Success)
+- [ShopifyCli::Result::Failure](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::Result::Failure)
 - [ShopifyCli::Tunnel](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::Tunnel)
+- [ShopifyCli::Result](https://github.com/Shopify/shopify-app-cli/wiki/module-ShopifyCli::Result)
