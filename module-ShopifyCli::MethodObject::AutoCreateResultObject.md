@@ -5,7 +5,7 @@
 ## Instance Methods
 
 ### call
-`call(*)`
+`call(*args, **kwargs)`
 invokes the original `call` implementation and wraps its return value into a
 result object.
 
@@ -13,8 +13,8 @@ result object.
 
 ```ruby
 # File lib/shopify-cli/method_object.rb, line 55
-def call(*)
-  Result.wrap { super }.call
+def call(*args, **kwargs)
+  Result.wrap { super(*args, **kwargs) }.call
 end
 ```
 </p></details>

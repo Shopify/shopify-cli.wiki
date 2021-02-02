@@ -12,4 +12,7 @@ The Shopify App CLI has a set of core APIs that simplify the process of extendin
 - [ShopifyCli::Result::Success](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::Result::Success)
 - [ShopifyCli::Result::Failure](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::Result::Failure)
 - [ShopifyCli::Tunnel](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::Tunnel)
+- [ShopifyCli::MethodObject](https://github.com/Shopify/shopify-app-cli/wiki/module-ShopifyCli::MethodObject)
+- [ShopifyCli::MethodObject::AutoCreateResultObject](https://github.com/Shopify/shopify-app-cli/wiki/module-ShopifyCli::MethodObject::AutoCreateResultObject)
+- [ShopifyCli::MethodObject::ClassMethods](https://github.com/Shopify/shopify-app-cli/wiki/module-ShopifyCli::MethodObject::ClassMethods)
 - [ShopifyCli::Result](https://github.com/Shopify/shopify-app-cli/wiki/module-ShopifyCli::Result)

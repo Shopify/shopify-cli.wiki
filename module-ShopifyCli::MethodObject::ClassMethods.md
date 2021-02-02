@@ -17,12 +17,10 @@ to the initializer, otherwise to call.
 ```ruby
 # File lib/shopify-cli/method_object.rb, line 67
 def call(*args, **kwargs)
-  property_names = properties.keys
-  property_kwargs = kwargs.slice(*property_names)
-  remaining_kwargs = kwargs.slice(*(kwargs.keys - property_names))
-  args = remaining_kwargs.any? ? args.push(remaining_kwargs) : args
-
-  new(**property_kwargs).call(*args)
+  properties.keys.yield_self do |properties|
+    new(**kwargs.slice(*properties))
+      .call(*args, **kwargs.slice(*(kwargs.keys - properties)))
+  end
 end
 ```
 </p></details>
@@ -37,7 +35,7 @@ itself.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/method_object.rb, line 80
+# File lib/shopify-cli/method_object.rb, line 78
 def to_proc
   method(:call).to_proc
 end

@@ -1,13 +1,13 @@
 The `MethodObject` mixin can be included in any class that implements `call`
 to ensure that
 
-*   `call` will always yield a `ShopifyCli::Result` by prepending a module
-    that takes care of the result wrapping and 
+*   `call` will always return a `ShopifyCli::Result` by prepending a module
+    that takes care of the result wrapping and
 *   a `to_proc` method that allows instances of this class to be passed as a
     block.
 
 
-For convenience, this mixing also adds the corresponding class methods: `call`
+For convenience, this mixin also adds the corresponding class methods: `call`
 and `to_proc`. Method and result objects pair nicely as they greatly simplify
 the creation of complex processing chains:
 
@@ -67,7 +67,7 @@ is invoked when this mixin is included into a class. This results in
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/method_object.rb, line 92
+# File lib/shopify-cli/method_object.rb, line 90
 def self.included(method_object_implementation)
   method_object_implementation.prepend(AutoCreateResultObject)
   method_object_implementation.include(SmartProperties)
@@ -88,7 +88,7 @@ itself.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/method_object.rb, line 102
+# File lib/shopify-cli/method_object.rb, line 100
 def to_proc
   method(:call).to_proc
 end
