@@ -33,7 +33,7 @@ will return the current sha of the cli repo
 ```ruby
 # File lib/shopify-cli/git.rb, line 23
 def sha(dir: Dir.pwd, ctx: Context.new)
-  rev_parse(&#39;HEAD&#39;, dir: dir, ctx: ctx)
+  rev_parse(&quot;HEAD&quot;, dir: dir, ctx: ctx)
 end
 ```
 </p></details>
@@ -68,11 +68,11 @@ will also output progress of the cloning process.
 # File lib/shopify-cli/git.rb, line 45
 def clone(repository, dest, ctx: Context.new)
   if Dir.exist?(dest)
-    ctx.abort(ctx.message(&#39;core.git.error.directory_exists&#39;))
+    ctx.abort(ctx.message(&quot;core.git.error.directory_exists&quot;))
   else
-    success_message = ctx.message(&#39;core.git.cloned&#39;, dest)
-    CLI::UI::Frame.open(ctx.message(&#39;core.git.cloning&#39;, repository, dest), success_text: success_message) do
-      clone_progress(&#39;clone&#39;, &#39;--single-branch&#39;, repository, dest, ctx: ctx)
+    success_message = ctx.message(&quot;core.git.cloned&quot;, dest)
+    CLI::UI::Frame.open(ctx.message(&quot;core.git.cloning&quot;, repository, dest), success_text: success_message) do
+      clone_progress(&quot;clone&quot;, &quot;--single-branch&quot;, repository, dest, ctx: ctx)
     end
   end
 end
@@ -105,11 +105,11 @@ will fetch the repos list of branches.
 ```ruby
 # File lib/shopify-cli/git.rb, line 71
 def branches(ctx)
-  output, status = ctx.capture2e(&#39;git&#39;, &#39;branch&#39;, &#39;--list&#39;, &#39;--format=%(refname:short)&#39;)
-  ctx.abort(ctx.message(&#39;core.git.error.no_branches_found&#39;)) unless status.success?
+  output, status = ctx.capture2e(&quot;git&quot;, &quot;branch&quot;, &quot;--list&quot;, &quot;--format=%(refname:short)&quot;)
+  ctx.abort(ctx.message(&quot;core.git.error.no_branches_found&quot;)) unless status.success?
 
-  branches = if output == &#39;&#39;
-    [&#39;master&#39;]
+  branches = if output == &quot;&quot;
+    [&quot;master&quot;]
   else
     output.split(&quot;\n&quot;)
   end
@@ -141,14 +141,14 @@ was successful or not.
 ```ruby
 # File lib/shopify-cli/git.rb, line 96
 def init(ctx)
-  output, status = ctx.capture2e(&#39;git&#39;, &#39;status&#39;)
+  output, status = ctx.capture2e(&quot;git&quot;, &quot;status&quot;)
 
   unless status.success?
-    ctx.abort(ctx.message(&#39;core.git.error.repo_not_initiated&#39;))
+    ctx.abort(ctx.message(&quot;core.git.error.repo_not_initiated&quot;))
   end
 
-  if output.include?(&#39;No commits yet&#39;)
-    ctx.abort(ctx.message(&#39;core.git.error.no_commits_made&#39;))
+  if output.include?(&quot;No commits yet&quot;)
+    ctx.abort(ctx.message(&quot;core.git.error.no_commits_made&quot;))
   end
 end
 ```

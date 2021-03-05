@@ -74,7 +74,7 @@ end
 # File lib/shopify-cli/partners_api.rb, line 53
 def partners_url_for(organization_id, api_client_id, local_debug)
   if ShopifyCli::Shopifolk.acting_as_shopify_organization?
-    organization_id = &#39;internal&#39;
+    organization_id = &quot;internal&quot;
   end
   &quot;#{partners_endpoint(local_debug)}/#{organization_id}/apps/#{api_client_id}&quot;
 end
@@ -91,7 +91,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 126
+# File lib/shopify-cli/partners_api.rb, line 132
 def auth_headers(token)
   { Authorization: &quot;Bearer #{token}&quot; }
 end

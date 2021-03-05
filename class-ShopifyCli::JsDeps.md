@@ -55,9 +55,9 @@ on the project's settings.
 ```ruby
 # File lib/shopify-cli/js_deps.rb, line 39
 def install(verbose = false)
-  title = ctx.message(&#39;core.js_deps.installing&#39;, @system.package_manager)
-  success = ctx.message(&#39;core.js_deps.installed&#39;)
-  failure = ctx.message(&#39;core.js_deps.error.install_error&#39;, @system.package_manager)
+  title = ctx.message(&quot;core.js_deps.installing&quot;, @system.package_manager)
+  success = ctx.message(&quot;core.js_deps.installed&quot;)
+  failure = ctx.message(&quot;core.js_deps.error.install_error&quot;, @system.package_manager)
 
   CLI::UI::Frame.open(title, success_text: success, failure_text: failure) do
     @system.call(

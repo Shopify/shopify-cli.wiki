@@ -37,12 +37,12 @@ operation was successful or not
 def stop(ctx)
   if ShopifyCli::ProcessSupervision.running?(:ngrok)
     if ShopifyCli::ProcessSupervision.stop(:ngrok)
-      ctx.puts(ctx.message(&#39;core.tunnel.stopped&#39;))
+      ctx.puts(ctx.message(&quot;core.tunnel.stopped&quot;))
     else
-      ctx.abort(ctx.message(&#39;core.tunnel.error.stop&#39;))
+      ctx.abort(ctx.message(&quot;core.tunnel.error.stop&quot;))
     end
   else
-    ctx.puts(ctx.message(&#39;core.tunnel.not_running&#39;))
+    ctx.puts(ctx.message(&quot;core.tunnel.not_running&quot;))
   end
 end
 ```
@@ -75,15 +75,15 @@ def start(ctx, port: PORT)
   install(ctx)
   url, account, seconds_remaining = start_ngrok(ctx, port)
   if account
-    ctx.puts(ctx.message(&#39;core.tunnel.start_with_account&#39;, url, account))
+    ctx.puts(ctx.message(&quot;core.tunnel.start_with_account&quot;, url, account))
   else
     if seconds_remaining &lt;= 0
-      ctx.puts(ctx.message(&#39;core.tunnel.timed_out&#39;))
+      ctx.puts(ctx.message(&quot;core.tunnel.timed_out&quot;))
       url, _account, seconds_remaining = restart_ngrok(ctx, port)
     end
-    ctx.puts(ctx.message(&#39;core.tunnel.start&#39;, url))
-    ctx.puts(ctx.message(&#39;core.tunnel.will_timeout&#39;, seconds_to_hm(seconds_remaining)))
-    ctx.puts(ctx.message(&#39;core.tunnel.signup_suggestion&#39;, ShopifyCli::TOOL_NAME))
+    ctx.puts(ctx.message(&quot;core.tunnel.start&quot;, url))
+    ctx.puts(ctx.message(&quot;core.tunnel.will_timeout&quot;, seconds_to_hm(seconds_remaining)))
+    ctx.puts(ctx.message(&quot;core.tunnel.signup_suggestion&quot;, ShopifyCli::TOOL_NAME))
   end
   url
 end
@@ -109,7 +109,7 @@ extended ngrok features
 # File lib/shopify-cli/tunnel.rb, line 90
 def auth(ctx, token)
   install(ctx)
-  ctx.system(File.join(ShopifyCli.cache_dir, &#39;ngrok&#39;), &#39;authtoken&#39;, token)
+  ctx.system(File.join(ShopifyCli.cache_dir, &quot;ngrok&quot;), &quot;authtoken&quot;, token)
 end
 ```
 </p></details>

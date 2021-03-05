@@ -6,6 +6,7 @@ The Shopify App CLI has a set of core APIs that simplify the process of extendin
 - [ShopifyCli::Git](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::Git)
 - [ShopifyCli::Heroku](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::Heroku)
 - [ShopifyCli::JsDeps](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::JsDeps)
+- [ShopifyCli::LazyDelegator](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::LazyDelegator)
 - [ShopifyCli::PartnersAPI](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::PartnersAPI)
 - [ShopifyCli::ProcessSupervision](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::ProcessSupervision)
 - [ShopifyCli::Project](https://github.com/Shopify/shopify-app-cli/wiki/class-ShopifyCli::Project)

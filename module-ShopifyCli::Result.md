@@ -50,6 +50,7 @@ fallback value specified by the caller:
   - [success](#success)
   - [failure](#failure)
   - [wrap](#wrap)
+  - [call](#call)
 
 ## Class Methods
 
@@ -96,7 +97,7 @@ end
 ---
 
 ### wrap
-`wrap(*args, &block)`
+`wrap(*values, &block)`
 takes either a value or a block and chooses the appropriate result container
 based on the type of the value or the type of the block's return value. If the
 type is an exception, it is wrapped in a `ShopifyCli::Result::Failure` and
@@ -133,11 +134,11 @@ produces one of the former when invoked.
 
 ```ruby
 # File lib/shopify-cli/result.rb, line 399
-def self.wrap(*args, &amp;block)
-  raise ArgumentError, &quot;expected either a value or a block&quot; unless args.one? ^ block
+def self.wrap(*values, &amp;block)
+  raise ArgumentError, &quot;expected either a value or a block&quot; unless values.one? ^ block
 
-  if args.one?
-    args.pop.yield_self do |value|
+  if values.one?
+    values.pop.yield_self do |value|
       case value
       when Result::Success, Result::Failure
         value
@@ -148,14 +149,31 @@ def self.wrap(*args, &amp;block)
       end
     end
   else
-    -&gt;(value = nil) do
+    -&gt;(*args) do
       begin
-        wrap(block.call(value))
+        wrap(block.call(*args))
       rescue =&gt; error
         wrap(error)
       end
     end
   end
+end
+```
+</p></details>
+
+---
+
+### call
+`call(*args, &block)`
+Wraps the given block and invokes it with the passed arguments.
+
+<details><summary>see source</summary><p>
+
+```ruby
+# File lib/shopify-cli/result.rb, line 427
+def self.call(*args, &amp;block)
+  raise ArgumentError, &quot;expected a block&quot; unless block
+  wrap(&amp;block).call(*args)
 end
 ```
 </p></details>

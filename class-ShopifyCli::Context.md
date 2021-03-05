@@ -105,7 +105,7 @@ message is available.
 ```ruby
 # File lib/shopify-cli/context.rb, line 41
 def message(key, *params)
-  key_parts = key.split(&#39;.&#39;).map(&amp;:to_sym)
+  key_parts = key.split(&quot;.&quot;).map(&amp;:to_sym)
   str = Context.messages.dig(*key_parts)
   str ? str % params : key
 end
@@ -194,7 +194,7 @@ See `#development?` for checking for development environment.
 ```ruby
 # File lib/shopify-cli/context.rb, line 87
 def system?
-  !Dir.exist?(File.join(ShopifyCli::ROOT, &#39;test&#39;))
+  !Dir.exist?(File.join(ShopifyCli::ROOT, &quot;test&quot;))
 end
 ```
 </p></details>
@@ -226,7 +226,7 @@ will return true while tests are running, either locally or on CI
 ```ruby
 # File lib/shopify-cli/context.rb, line 98
 def testing?
-  ci? || ENV[&#39;TEST&#39;]
+  ci? || ENV[&quot;TEST&quot;]
 end
 ```
 </p></details>
@@ -242,7 +242,7 @@ will return true if the cli is being tested on CI
 ```ruby
 # File lib/shopify-cli/context.rb, line 104
 def ci?
-  ENV[&#39;CI&#39;]
+  ENV[&quot;CI&quot;]
 end
 ```
 </p></details>
@@ -267,7 +267,7 @@ get a environment variable value by name.
 # File lib/shopify-cli/context.rb, line 116
 def getenv(name)
   v = @env[name]
-  v == &#39;&#39; ? nil : v
+  v == &quot;&quot; ? nil : v
 end
 ```
 </p></details>
@@ -557,7 +557,7 @@ on.
 ```ruby
 # File lib/shopify-cli/context.rb, line 255
 def open_url!(uri)
-  help = message(&#39;core.context.open_url&#39;, uri)
+  help = message(&quot;core.context.open_url&quot;, uri)
   puts(help)
 end
 ```
@@ -661,7 +661,7 @@ console if you have `DEBUG=1` set in your shell environment.
 ```ruby
 # File lib/shopify-cli/context.rb, line 304
 def debug(text)
-  puts(&quot;{{red:DEBUG}} #{text}&quot;) if getenv(&#39;DEBUG&#39;)
+  puts(&quot;{{red:DEBUG}} #{text}&quot;) if getenv(&quot;DEBUG&quot;)
 end
 ```
 </p></details>
@@ -732,7 +732,7 @@ without capturing it
 def system(*args, **kwargs)
   process_status = CLI::Kit::System.system(*args, env: @env, **kwargs)
   unless process_status.success?
-    abort(&quot;System call failed: #{args.join(&#39; &#39;)}&quot;)
+    abort(&quot;System call failed: #{args.join(&quot; &quot;)}&quot;)
   end
   process_status
 end
@@ -857,13 +857,13 @@ captures the info signal (ctrl-T) and provide a handler to it.
 # File lib/shopify-cli/context.rb, line 414
 def on_siginfo
   # Reset any previous SIGINFO handling we had so the only action we take is the given block
-  trap(&#39;INFO&#39;, &#39;DEFAULT&#39;)
+  trap(&quot;INFO&quot;, &quot;DEFAULT&quot;)
 
   fork do
     begin
       r, w = IO.pipe
       @signal = false
-      trap(&#39;SIGINFO&#39;) do
+      trap(&quot;SIGINFO&quot;) do
         @signal = true
         w.write(0)
       end
@@ -901,8 +901,8 @@ make that method public when we make
 ```ruby
 # File lib/shopify-cli/context.rb, line 447
 def which(cmd)
-  exts = ENV[&#39;PATHEXT&#39;] ? ENV[&#39;PATHEXT&#39;].split(&#39;;&#39;) : [&#39;&#39;]
-  ENV[&#39;PATH&#39;].split(File::PATH_SEPARATOR).each do |path|
+  exts = ENV[&quot;PATHEXT&quot;] ? ENV[&quot;PATHEXT&quot;].split(&quot;;&quot;) : [&quot;&quot;]
+  ENV[&quot;PATH&quot;].split(File::PATH_SEPARATOR).each do |path|
     exts.each do |ext|
       exe = File.join(File.expand_path(path), &quot;#{cmd}#{ext}&quot;)
       return exe if File.executable?(exe) &amp;&amp; !File.directory?(exe)
@@ -947,7 +947,7 @@ end
 ---
 
 ### executable_file_extension
-`executable_file_extension(ext = '.exe')`
+`executable_file_extension(ext = ".exe")`
 Returns file extension depending on OS since windows has multiple extensions,
 the default is .exe unless otherwise specified
 
@@ -964,11 +964,11 @@ the default is .exe unless otherwise specified
 
 ```ruby
 # File lib/shopify-cli/context.rb, line 485
-def executable_file_extension(ext = &#39;.exe&#39;)
+def executable_file_extension(ext = &quot;.exe&quot;)
   if windows?
     ext
   else
-    &#39;&#39;
+    &quot;&quot;
   end
 end
 ```

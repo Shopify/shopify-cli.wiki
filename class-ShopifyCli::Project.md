@@ -97,7 +97,7 @@ internal project type loading, you should not normally need this.
 # File lib/shopify-cli/project.rb, line 64
 def current_project_type
   return unless has_current?
-  current.config[&#39;project_type&#39;].to_sym
+  current.config[&quot;project_type&quot;].to_sym
 end
 ```
 </p></details>
@@ -128,13 +128,13 @@ project, in the future.
 ```ruby
 # File lib/shopify-cli/project.rb, line 85
 def write(ctx, project_type:, organization_id:, **identifiers)
-  require &#39;yaml&#39; # takes 20ms, so deferred as late as possible.
+  require &quot;yaml&quot; # takes 20ms, so deferred as late as possible.
   content = Hash[{ project_type: project_type, organization_id: organization_id.to_i }
     .merge(identifiers)
     .collect { |k, v| [k.to_s, v] }]
-  content[&#39;shopify_organization&#39;] = true if Shopifolk.acting_as_shopify_organization?
+  content[&quot;shopify_organization&quot;] = true if Shopifolk.acting_as_shopify_organization?
 
-  ctx.write(&#39;.shopify-cli.yml&#39;, YAML.dump(content))
+  ctx.write(&quot;.shopify-cli.yml&quot;, YAML.dump(content))
   clear
 end
 ```
@@ -229,15 +229,15 @@ will read, parse and return the .shopify-cli.yml for the project
 # File lib/shopify-cli/project.rb, line 168
 def config
   @config ||= begin
-    config = load_yaml_file(&#39;.shopify-cli.yml&#39;)
+    config = load_yaml_file(&quot;.shopify-cli.yml&quot;)
     unless config.is_a?(Hash)
-      raise ShopifyCli::Abort, Context.message(&#39;core.yaml.error.not_hash&#39;, &#39;.shopify-cli.yml&#39;)
+      raise ShopifyCli::Abort, Context.message(&quot;core.yaml.error.not_hash&quot;, &quot;.shopify-cli.yml&quot;)
     end
 
     # The app_type key was deprecated in favour of project_type, so replace it
-    if config.key?(&#39;app_type&#39;)
-      config[&#39;project_type&#39;] = config[&#39;app_type&#39;]
-      config.delete(&#39;app_type&#39;)
+    if config.key?(&quot;app_type&quot;)
+      config[&quot;project_type&quot;] = config[&quot;app_type&quot;]
+      config.delete(&quot;app_type&quot;)
     end
 
     config

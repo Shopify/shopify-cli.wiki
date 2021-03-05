@@ -36,7 +36,7 @@ if its `pid` and keeps a log file for it as well
 # File lib/shopify-cli/process_supervision.rb, line 20
 def run_dir
   # is the directory where the pid and logfile are kept
-  File.join(ShopifyCli.cache_dir, &#39;sv&#39;)
+  File.join(ShopifyCli.cache_dir, &quot;sv&quot;)
 end
 ```
 </p></details>
@@ -65,7 +65,7 @@ running.
 ```ruby
 # File lib/shopify-cli/process_supervision.rb, line 38
 def for_ident(identifier)
-  pid, time = File.read(File.join(ShopifyCli::ProcessSupervision.run_dir, &quot;#{identifier}.pid&quot;)).split(&#39;:&#39;)
+  pid, time = File.read(File.join(ShopifyCli::ProcessSupervision.run_dir, &quot;#{identifier}.pid&quot;)).split(&quot;:&quot;)
   new(identifier, pid: Integer(pid), time: time)
 rescue Errno::ENOENT
   nil
@@ -106,7 +106,7 @@ def start(identifier, args)
     pid_file = new(identifier)
 
     # Make sure the file exists and is empty, otherwise Windows fails
-    File.open(pid_file.log_path, &#39;w&#39;) {}
+    File.open(pid_file.log_path, &quot;w&quot;) {}
     pid = Process.spawn(
       *args,
       out: pid_file.log_path,
