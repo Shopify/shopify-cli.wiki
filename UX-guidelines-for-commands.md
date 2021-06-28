@@ -11,35 +11,35 @@ A Shopify CLI command should encapsulate a single task. Under the hood, a single
 Shopify CLI commands have three components: the command name, a subcommand (if needed), and then options formatted as standard `--flags`. The command name is usually an action **verb**, which acts on the subcommand object **noun**. Options are never required to run a command, but allow the user to override defaults or provide information that the CLI would otherwise prompt for. Use the active voice, as per [Shopify product content guidelines](https://polaris.shopify.com/content/grammar-and-mechanics).
 
 ```console
-$ shopify create node --name=MyApp
+$ shopify node create --name=MyApp
 ```
 
-In this example, `create` is the command (create a thing), `node` is the subcommand (create a Node.js app), and `--name` is an option (set the name of the Node.js app being created).
+In this example, `node` is the command (in this case, referring to a project type), `create` is the subcommand (e.g., create a Node.js app), and `--name` is an option (set the name of the Node.js app being created).
 
-Subcommands are not required, but err on the side of more general command actions with multiple subcommands rather than many similar commands. So, for example, we prefer `shopify create node` and `shopify create rails` are the same command with different subcommands, rather than `shopify create_rails` and `shopify create_node`.
+Subcommands are not required (unless the command is a project type), but err on the side of more general command actions with multiple subcommands rather than many similar commands.
 
 More examples:
 ```console
-$ shopify generate page
+$ shopify node deploy heroku
 
-$ shopify deploy heroku
+$ shopify populate products
 
 $ shopify logout
 ```
 
 ### Exceptions to the verb/noun structure
-When there's a strong existing convention, it's appropriate to use a noun as the command and a verb for the subcommand, e.g. starting or stopping a tunnel service.
+When there's a strong existing convention, it's appropriate to use a noun as the command and a verb for the subcommand, e.g. starting or stopping a tunnel service, by project type.
 
 ```console
-$ shopify tunnel start
-$ shopify tunnel stop
+$ shopify node tunnel start
+$ shopify node tunnel stop
 ```
 
 ### Prompts
 CLI commands are expected to prompt the user to provide any additional information needed to complete the command or subcommand, or to confirm information before completing a destructive action.
 
 ```console
-$ shopify create node
+$ shopify node create
 ? App Name
 >
 ```
@@ -47,9 +47,9 @@ $ shopify create node
 However, if a user types a command without a required subcommand, show them the standard help for the command:
 
 ```console
-$ shopify generate
-Generate code in your Node project. Supports generating new billing API calls, new pages, or new webhooks.
-  Usage: shopify generate [ billing | page | webhook ]
+$ shopify rails generate
+Generate code in your Rails project. Supports generating new webhooks.
+  Usage: shopify rails generate [ webhook ]
 
 $
 ```
@@ -59,10 +59,10 @@ For each prompt, provide a matching option flag. If the command asks the user to
 
 You may also add options to allow the user to override default settings for a command.
 
-Option names should be plain English snake_case. So the option to set an organization ID would be `--organization_id`. For example, in this command, the user sets the name and organization ID for the Node.js app:
+Option names should be plain English kebab-case. So the option to set an organization ID would be `--organization-id`. For example, in this command, the user sets the name and organization ID for the Node.js app:
 
 ```console
-$ shopify create node --name="My App" --organization_id=123456789
+$ shopify node create --name="My App" --organization-id=123456789
 ```
 
 ### Making choices on behalf of the user
