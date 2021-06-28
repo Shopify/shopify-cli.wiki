@@ -46,7 +46,7 @@ are known and others are costly to compute:
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/lazy_delegator.rb, line 39
+# File lib/shopify-cli/lazy_delegator.rb, line 41
 def initialize(&amp;delegatee_initializer)
   super([false, delegatee_initializer])
 end
@@ -63,7 +63,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/lazy_delegator.rb, line 45
+# File lib/shopify-cli/lazy_delegator.rb, line 47
 def __getobj__(*)
   initialized, value_or_initializer = super
   return value_or_initializer if initialized

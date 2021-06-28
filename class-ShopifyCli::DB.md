@@ -56,7 +56,7 @@ has a value so if the key exists then there is also a value.
 
 #### Usage
 
-    exists = ShopifyCli::DB.exists?('admin_access_token')
+    exists = ShopifyCli::DB.exists?('shopify_exchange_token')
 
 <details><summary>see source</summary><p>
 
@@ -80,7 +80,7 @@ Persist a value by key in the local storage
 
 #### Usage
 
-    ShopifyCli::DB.set(admin_access_token: 'token', metric_consent: true)
+    ShopifyCli::DB.set(shopify_exchange_token: 'token', metric_consent: true)
 
 <details><summary>see source</summary><p>
 
@@ -118,7 +118,7 @@ Gets a value from the DB that is associated with the supplied key
 
 #### Usage
 
-    ShopifyCli::DB.get(:admin_access_token)
+    ShopifyCli::DB.get(:shopify_exchange_token)
 
 <details><summary>see source</summary><p>
 
@@ -145,7 +145,7 @@ Deletes a value from the local storage
 
 #### Usage
 
-    ShopifyCli::DB.del(:admin_access_token)
+    ShopifyCli::DB.del(:shopify_exchange_token)
 
 <details><summary>see source</summary><p>
 

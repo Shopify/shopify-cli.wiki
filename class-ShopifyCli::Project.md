@@ -45,7 +45,7 @@ This is used for access to project resources.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 35
+# File lib/shopify-cli/project.rb, line 36
 def current(force_reload: false)
   clear if force_reload
   at(Dir.pwd)
@@ -67,7 +67,7 @@ will return true if the command line is currently within a project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 47
+# File lib/shopify-cli/project.rb, line 48
 def has_current?
   !directory(Dir.pwd).nil?
 end
@@ -94,7 +94,7 @@ internal project type loading, you should not normally need this.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 64
+# File lib/shopify-cli/project.rb, line 65
 def current_project_type
   return unless has_current?
   current.config[&quot;project_type&quot;].to_sym
@@ -126,7 +126,7 @@ project, in the future.
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 85
+# File lib/shopify-cli/project.rb, line 86
 def write(ctx, project_type:, organization_id:, **identifiers)
   require &quot;yaml&quot; # takes 20ms, so deferred as late as possible.
   content = Hash[{ project_type: project_type, organization_id: organization_id.to_i }
@@ -148,7 +148,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 96
+# File lib/shopify-cli/project.rb, line 97
 def project_name
   File.basename(current.directory)
 end
@@ -163,7 +163,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 100
+# File lib/shopify-cli/project.rb, line 101
 def clear
   @at = nil
   @dir = nil
@@ -191,7 +191,7 @@ will read, parse and return the envfile for the project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 144
+# File lib/shopify-cli/project.rb, line 145
 def env
   @env ||= begin
              Resources::EnvFile.read(directory)
@@ -226,7 +226,7 @@ will read, parse and return the .shopify-cli.yml for the project
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/project.rb, line 168
+# File lib/shopify-cli/project.rb, line 169
 def config
   @config ||= begin
     config = load_yaml_file(&quot;.shopify-cli.yml&quot;)

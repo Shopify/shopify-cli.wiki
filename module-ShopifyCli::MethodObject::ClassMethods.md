@@ -6,9 +6,9 @@
 ## Instance Methods
 
 ### call
-`call(*args, **kwargs)`
+`call(*args, **kwargs, &block)`
 creates a new instance and invokes `call`. Any positional argument is forward
-to `call`. Keyword arguments are either forwarded to the inializer or to
+to `call`. Keyword arguments are either forwarded to the initializer or to
 `call`. If the keyword argument matches the name of property, it is forwarded
 to the initializer, otherwise to call.
 
@@ -16,10 +16,10 @@ to the initializer, otherwise to call.
 
 ```ruby
 # File lib/shopify-cli/method_object.rb, line 67
-def call(*args, **kwargs)
+def call(*args, **kwargs, &amp;block)
   properties.keys.yield_self do |properties|
     new(**kwargs.slice(*properties))
-      .call(*args, **kwargs.slice(*(kwargs.keys - properties)))
+      .call(*args, **kwargs.slice(*(kwargs.keys - properties)), &amp;block)
   end
 end
 ```

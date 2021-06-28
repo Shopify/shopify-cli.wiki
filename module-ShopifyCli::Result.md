@@ -135,14 +135,14 @@ produces one of the former when invoked.
 ```ruby
 # File lib/shopify-cli/result.rb, line 399
 def self.wrap(*values, &amp;block)
-  raise ArgumentError, &quot;expected either a value or a block&quot; unless values.one? ^ block
+  raise ArgumentError, &quot;expected either a value or a block&quot; unless (values.length == 1) ^ block
 
-  if values.one?
+  if values.length == 1
     values.pop.yield_self do |value|
       case value
       when Result::Success, Result::Failure
         value
-      when Exception
+      when NilClass, Exception
         Result.failure(value)
       else
         Result.success(value)
@@ -152,7 +152,7 @@ def self.wrap(*values, &amp;block)
     -&gt;(*args) do
       begin
         wrap(block.call(*args))
-      rescue =&gt; error
+      rescue Exception =&gt; error # rubocop:disable Lint/RescueException
         wrap(error)
       end
     end

@@ -50,8 +50,6 @@ information on the API of result objects.
   - [included](#included)
 - [Instance Methods](#instance-methods)
   - [to_proc](#to_proc)
-- [Includes](#includes)
-- [Extends](#extends)
 
 ## Class Methods
 
@@ -96,11 +94,3 @@ end
 </p></details>
 
 ---
-
-## Includes
-
-- SmartProperties
-
-## Extends
-
-- ClassMethods

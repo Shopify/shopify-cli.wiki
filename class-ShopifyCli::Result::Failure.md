@@ -21,8 +21,8 @@ optimistic transformation chains and defer error handling:
       .then { |data| data.values_at(:firstname, :lastname) } # Ignored
       .unwrap(Person.new("John", "Doe"))                     # => Person
 
-Alternatively, we could resucue from the error and then proceed with the
-remanining transformations:
+Alternatively, we could rescue from the error and then proceed with the
+remaining transformations:
 
     Person = Struct.new(:firstname, :lastname)
     Failure
@@ -174,12 +174,12 @@ in a `Success` unless the value has been explicitly wrapped in a `Failure`:
 
     Failure
       .new(RuntimeError.new)
-      .resuce { "All good! "}
+      .rescue { "All good! "}
       .success? # => true
 
     Failure
       .new(RuntimeError.new)
-      .resuce { Failure.new("Still broken!") }
+      .rescue { Failure.new("Still broken!") }
       .success? # => false
 
 <details><summary>see source</summary><p>
@@ -221,7 +221,7 @@ the error as its first and only argument:
 ```ruby
 # File lib/shopify-cli/result.rb, line 338
 def unwrap(*args, &amp;block)
-  raise ArgumentError, &quot;expected either a fallback value or a block&quot; unless args.one? ^ block
+  raise ArgumentError, &quot;expected either a fallback value or a block&quot; unless (args.length == 1) ^ block
   block ? block.call(@error) : args.pop
 end
 ```

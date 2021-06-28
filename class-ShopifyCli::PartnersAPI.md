@@ -56,9 +56,18 @@ large unwieldy query strings. It also handles authentication for you as well.
 ```ruby
 # File lib/shopify-cli/partners_api.rb, line 47
 def query(ctx, query_name, **variables)
-  authenticated_req(ctx) do
+  CLI::Kit::Util.begin do
     api_client(ctx).query(query_name, variables: variables)
+  end.retry_after(API::APIRequestUnauthorizedError, retries: 1) do
+    ShopifyCli::IdentityAuth.new(ctx: ctx).reauthenticate
   end
+rescue API::APIRequestUnauthorizedError =&gt; e
+  if (request_info = auth_failure_info(ctx, e))
+    ctx.puts(ctx.message(&quot;core.api.error.failed_auth_debugging&quot;, request_info))
+  end
+  ctx.abort(ctx.message(&quot;core.api.error.failed_auth&quot;))
+rescue API::APIRequestNotFoundError
+  ctx.puts(ctx.message(&quot;core.partners_api.error.account_not_found&quot;, ShopifyCli::TOOL_NAME))
 end
 ```
 </p></details>
@@ -71,7 +80,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 53
+# File lib/shopify-cli/partners_api.rb, line 62
 def partners_url_for(organization_id, api_client_id, local_debug)
   if ShopifyCli::Shopifolk.acting_as_shopify_organization?
     organization_id = &quot;internal&quot;
@@ -91,7 +100,7 @@ end
 <details><summary>see source</summary><p>
 
 ```ruby
-# File lib/shopify-cli/partners_api.rb, line 132
+# File lib/shopify-cli/partners_api.rb, line 112
 def auth_headers(token)
   { Authorization: &quot;Bearer #{token}&quot; }
 end

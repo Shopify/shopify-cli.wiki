@@ -93,7 +93,7 @@ end
 
 ### error
 `error()`
-raises an `UnexpectedSuccess` as a `Failure` does not carry an error value.
+raises an `UnexpectedSuccess` as a `Success` does not carry an error value.
 
 <details><summary>see source</summary><p>
 
@@ -219,7 +219,7 @@ still required to specify a fallback value to ensure that in the event of a
 ```ruby
 # File lib/shopify-cli/result.rb, line 193
 def unwrap(*args, &amp;block)
-  raise ArgumentError, &quot;expected either a fallback value or a block&quot; unless args.one? ^ block
+  raise ArgumentError, &quot;expected either a fallback value or a block&quot; unless (args.length == 1) ^ block
   @value
 end
 ```
