@@ -1,8 +1,8 @@
 ## ShopifyCli::Feature
 
-The ShopifyCli::Feature class can be used to check if a feature is enabled to optionally enable certain codepaths. These can be enabled and disabled by calling `shopify config feature [feature_name] --enable/--disable`
+The `ShopifyCli::Feature` class can be used to check if a feature is enabled to optionally enable certain codepaths. These can be enabled and disabled by calling `shopify config feature [feature_name] --enable/--disable`
 
-So you can have code that looks like 
+So you can have code that looks like
 
 ```ruby
 @ctx.puts("debug info") if ShopifyCli::Feature.enabled?(:debug_outputs)
@@ -62,7 +62,7 @@ Will hide a the object the method is being called on (project_type or command) a
 
 ```ruby
 module Foo
-  class Project < ShopifyCli::ProjectType
+  class Command < ShopifyCli::ProjectCommands
     hidden_feature(feature_set: :foo_project)
   end
 end

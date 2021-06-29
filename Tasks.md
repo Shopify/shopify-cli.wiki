@@ -52,7 +52,7 @@ and added to a command
 ```ruby
 # frozen_string_literal: true
 module Rails
-  module Commands
-    class Run < ShopifyCli::Command
-      prerequisite_task :build 
+  class Command
+    class Run < ShopifyCli::SubCommand
+      prerequisite_task :build
 ```

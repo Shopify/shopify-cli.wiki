@@ -2,7 +2,7 @@ Forms are a way of helping format and validate input into a command for situatio
 
 Forms will allow you to declare positional inputs as well as flag inputs. The following code snippet will add a `project_name` positional argument,  a `host`, and a `disablewebpack` flag arguments.
 
-This means it can be used as `shopify create foo project_name --host=http://google.com --disablewebpack`
+This means it can be used as `shopify foo create project_name --host=http://google.com --disablewebpack`
 ```ruby
 # lib/project_types/foo/forms/create.rb
 module Foo
@@ -22,7 +22,7 @@ And in the command
 ```ruby
 # lib/project_types/foo/commands/create.rb
 module Foo
-  module Commands
+  class Command
     class Create < ShopifyCli::SubCommand
       options do |parser, flags|
         parser.on('--host=HOST') { |t| flags[:host] = t }
@@ -34,8 +34,8 @@ module Foo
         # if the form returns nil that means there was a validation error
         # so you should abort the command
         return @ctx.puts(self.class.help) if form.nil?
-        
-        puts("received: #{form.project_name} #{form.host} #{form.disablewebpack}")
+
+        @ctx.puts("received: #{form.project_name} #{form.host} #{form.disablewebpack}")
       end
     end
   end
