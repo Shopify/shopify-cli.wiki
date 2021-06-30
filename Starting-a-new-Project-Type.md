@@ -74,6 +74,6 @@ module Foo
 end
 ```
 
-If you have your development instance loaded in your console, you should be able to run `shopify foo create`. That will create a new directory with an index.html file inside of it as well as a `.shopify-app-cli` file, indicating the project type.
+If you have your development instance loaded in your console, you should be able to run `shopify foo create`. That will create a new directory with an index.html file inside of it as well as a `.shopify-cli.yml` file, indicating the project type.
 
 To see more about `hidden_feature` please see the [feature sets page](https://github.com/Shopify/shopify-cli/wiki/Feature-Sets#hidden_feature)
