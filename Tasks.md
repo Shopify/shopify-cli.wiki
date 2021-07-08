@@ -42,7 +42,7 @@ If you want to use the task as a prerequisite task, then it can be registered in
 module Rails
   class Project < ShopifyCli::ProjectType
     # register the task so that it can be found by name
-    register_task('Rails::Tasks::Build', 'build')
+    register_task Rails::Tasks::Build, 'build'
   end
 end
 ```
