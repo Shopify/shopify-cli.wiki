@@ -24,9 +24,9 @@ Setup your project to load it
 module Rails
   class Project < ShopifyCli::ProjectType
   end
-  module Tasks
+  module Forms
     # autoload the class so ruby knows where to load it from
-    autoload :Build, Project.project_filepath('tasks/build')
+    autoload :Create, Project.project_filepath('forms/create')
   end
 end
 ```
