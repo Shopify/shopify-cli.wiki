@@ -18,6 +18,18 @@ module Foo
   end
 end
 ```
+Setup your project to load it
+```ruby
+# frozen_string_literal: true
+module Rails
+  class Project < ShopifyCli::ProjectType
+  end
+  module Tasks
+    # autoload the class so ruby knows where to load it from
+    autoload :Build, Project.project_filepath('tasks/build')
+  end
+end
+```
 And in the command
 ```ruby
 # lib/project_types/foo/commands/create.rb
