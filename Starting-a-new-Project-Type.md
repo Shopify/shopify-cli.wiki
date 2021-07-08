@@ -42,7 +42,7 @@ module Foo
   end
 
   # define/autoload project specific service objects
-  autoload :FooBulder, Project.project_filepath('foo_builder')
+  autoload :FooBuilder, Project.project_filepath('foo_builder')
 end
 ```
 
@@ -53,7 +53,7 @@ Now you have defined a new project type and registered the top-level command `fo
 module Foo
   class Command
     class Create < ShopifyCli::SubCommand
-      def call(args, name)
+      def call(_args, _name)
         project_name = 'new_proj'
         @ctx.mkdir_p(project_name) # create the new directory
         @ctx.root = File.join(@ctx.root, project_name) # change our context to the new directory
